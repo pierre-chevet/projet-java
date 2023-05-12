@@ -1,6 +1,6 @@
 public class Partie {
-    private int difficulte;
-    private int nb_questions;
+    protected int difficulte;
+    protected int nb_questions;
     public Partie(int difficulte, int nb_questions){
         this.difficulte = difficulte;
         this.nb_questions =nb_questions;

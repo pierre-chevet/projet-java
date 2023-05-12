@@ -1,4 +1,6 @@
-public class Question {
+import java.io.Serializable;
+
+public class Question implements Serializable {
     private int niveau_difficulte;
     private int score;
     private String titre;
@@ -43,5 +45,15 @@ public class Question {
 
     public void setTitre(String titre) {
         this.titre = titre;
+    }
+
+    @Override
+    public String toString() {
+        return "Question{" +
+                "niveau_difficulte=" + niveau_difficulte +
+                ", score=" + score +
+                ", titre='" + titre + '\'' +
+                ", malus=" + malus +
+                '}';
     }
 }
