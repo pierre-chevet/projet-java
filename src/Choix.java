@@ -1,0 +1,24 @@
+public class Choix {
+    private String texte;
+    private boolean bonne_reponse;
+    Choix(String texte, boolean bonne_reponse){
+        this.texte=texte;
+        this.bonne_reponse = bonne_reponse;
+    }
+
+    public String getTexte() {
+        return texte;
+    }
+
+    public void setTexte(String texte) {
+        this.texte = texte;
+    }
+
+    public boolean isBonne_reponse() {
+        return bonne_reponse;
+    }
+
+    public void setBonne_reponse(boolean bonne_reponse) {
+        this.bonne_reponse = bonne_reponse;
+    }
+}
