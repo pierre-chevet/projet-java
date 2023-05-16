@@ -10,12 +10,12 @@ public class Main {
 
         ArrayList<Utilisateur> utilisateurs = new ArrayList<Utilisateur>();
 
-        Question question1 =new Question(10,0,"Question1",false);
-        Question question2 =new Question(10,0,"Question2",false);
+        Question question1 =new Question(10,0,"Question1",false, true);
+        Question question2 =new Question(10,0,"Question2",false,false);
         CollectionQuestion c= new CollectionQuestion("questions.txt");
-        //c.supprimer_questions();
-        /*c.ajouter_question(question1);
-        c.ajouter_question(question2);*/
+        c.supprimer_questions();
+        c.ajouter_question(question1);
+        c.ajouter_question(question2);
         System.out.println(c.getQuestion(0));
         Window w = new Window();
         /*Son s = new Son("applaudissements");

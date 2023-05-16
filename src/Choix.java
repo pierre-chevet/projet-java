@@ -1,4 +1,6 @@
-public class Choix {
+import java.io.Serializable;
+
+public class Choix implements Serializable {
     private String texte;
     private boolean bonne_reponse;
     Choix(String texte, boolean bonne_reponse){
