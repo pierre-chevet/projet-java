@@ -18,8 +18,8 @@ public class Main {
         c.ajouter_question(question2);
         System.out.println(c.getQuestion(0));
         Window w = new Window();
-        /*Son s = new Son("applaudissements");
-        s.getSon();*/
+        Son s = new Son("applaudissements");
+        s.getSon();
         Timer t = new Timer(10);
         t.start();
     }
