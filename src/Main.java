@@ -19,7 +19,7 @@ public class Main {
         System.out.println(c.getQuestion(0));
         Window w = new Window();
         Son s = new Son();
-        s.getSon();
+        s.getSon("applaudissements");
 
 
 

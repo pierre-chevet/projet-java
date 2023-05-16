@@ -26,8 +26,8 @@ public class Son {
             System.out.println("Playback completed.");
         }
     }*/
-    void getSon() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-        File audioFile = new File("applaudissements.wav");
+    void getSon(String nomSon) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
+        File audioFile = new File("son/" + nomSon + ".wav");
         AudioInputStream audioStream = AudioSystem.getAudioInputStream(audioFile);
         AudioFormat format = audioStream.getFormat();
         DataLine.Info info = new DataLine.Info(Clip.class, format);
