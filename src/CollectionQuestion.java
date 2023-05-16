@@ -1,43 +1,46 @@
 import java.util.ArrayList;
 import java.io.*;
+import java.util.HashMap;
 
 public class CollectionQuestion implements Serializable{
-    private ArrayList<Question> questions;
-    String fichier;
+    private HashMap<Integer,Question> questions;
+    private String fichier;
+    private int indice =0;
     public CollectionQuestion(String fichier){
         this.fichier = fichier;
-        importer_questions();
+        importerQuestions();
 
     }
 
 
-    public void ajouter_question(Question question){
-        questions.add(question);
-        exporter_questions();
+    public void ajouterQuestion(Question question){
+        questions.put(indice,question);
+        indice+=1;
+        exporterQuestions();
 
     }
 
-    public void supprimer_question(Question question){
+    public void supprimerQuestion(Question question){
         questions.remove(question);
-        exporter_questions();
+        exporterQuestions();
 
     }
 
-    public void supprimer_questions(){
-        questions = new ArrayList<Question>();
+    public void supprimerQuestions(){
+        questions = new HashMap<Integer, Question>();
     }
 
     public Question getQuestion(int index){
         return questions.get(index);
     }
 
-    private void importer_questions(){
+    private void importerQuestions(){
         File f =   new File(fichier);
-        questions = new ArrayList<Question>();
+        questions = new HashMap<Integer, Question>();
         try {
             FileInputStream fos = new FileInputStream(f);
             ObjectInputStream ois = new ObjectInputStream(fos);
-            questions = (ArrayList<Question>)ois.readObject();
+            questions = (HashMap<Integer, Question>) ois.readObject();
             ois.close();
             fos.close();
         } catch(FileNotFoundException e){
@@ -49,12 +52,13 @@ public class CollectionQuestion implements Serializable{
     }
 
 
-    private void exporter_questions(){
+    private void exporterQuestions(){
         File f =   new File(fichier);
         try {
             FileOutputStream fos = new FileOutputStream(f);
             ObjectOutputStream ois = new ObjectOutputStream(fos);
             ois.writeObject(questions);
+            indice+=questions.size();
             ois.close();
             fos.close();
         }catch(FileNotFoundException e){

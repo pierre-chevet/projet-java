@@ -1,3 +1,5 @@
+import jdk.jshell.execution.Util;
+
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.IOException;
@@ -10,16 +12,27 @@ public class Main {
 
         ArrayList<Utilisateur> utilisateurs = new ArrayList<Utilisateur>();
 
-        Question question1 =new Question(10,0,"Question1",false, true);
+        Question question1 =new Question(10,0,"Question1",false,true);
         Question question2 =new Question(10,0,"Question2",false,false);
-        CollectionQuestion c= new CollectionQuestion("questions.txt");
-        c.supprimer_questions();
-        c.ajouter_question(question1);
-        c.ajouter_question(question2);
-        System.out.println(c.getQuestion(0));
-        Window w = new Window();
-        /*Son s = new Son("applaudissements");
-        s.getSon();*/
+
+        Utilisateur utilisateur = new Utilisateur( "Pierre", "pierre","18");
+        Administrateur administrateur = new Administrateur("Samuel", "admin","admin");
+        MaitreDuJeu maitreDuJeu = new MaitreDuJeu("Maitre", "master", "master");
+
+        CollectionQuestion collectionQuestion= new CollectionQuestion("questions.txt");
+        CollectionUtilisateur collectionUtilisateur = new CollectionUtilisateur("users.txt");
+        //c.supprimerQuestions();
+        collectionQuestion.ajouterQuestion(question1);
+        collectionQuestion.ajouterQuestion(question2);
+
+        collectionUtilisateur.ajouterUtilisateur(administrateur);
+        collectionUtilisateur.ajouterUtilisateur(utilisateur);
+        collectionUtilisateur.ajouterUtilisateur(maitreDuJeu);
+
+        System.out.println(collectionQuestion.getQuestion(0));
+        Window w = new Window(collectionUtilisateur, collectionQuestion);
+        Son s = new Son();
+        s.getSon();
         Timer t = new Timer(10);
         t.start();
     }
