@@ -4,11 +4,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Window extends JFrame {
-    public Window(){
+    public Window(CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion){
         super("SuperQuizz");
         setSize(400,500);
         setVisible(true);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
         getContentPane().setLayout(new BorderLayout());
         JMenuBar jMenuBar = new JMenuBar();
         JMenu jMenu = new JMenu("Démarrer Partie");
@@ -36,6 +37,8 @@ public class Window extends JFrame {
                 Window.super.add(jPanelAdmin);
             }
         });
+
+        setBounds(10,10,500,500);
     }
 
 

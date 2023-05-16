@@ -1,12 +1,13 @@
+import java.io.Serializable;
 import java.net.PasswordAuthentication;
 
-public class Utilisateur {
+public class Utilisateur implements Serializable {
     private String nom;
     private int score;
     private String login;
     private String password;
 
-    public void Utilisateur(String nom, String login, String password){
+    public  Utilisateur(String nom, String login, String password){
         this.nom = nom;
         this.score =0;
         this.login = login;
