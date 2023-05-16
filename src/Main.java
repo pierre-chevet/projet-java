@@ -31,7 +31,7 @@ public class Main {
 
         System.out.println(collectionQuestion.getQuestion(0));
         Window w = new Window(collectionUtilisateur, collectionQuestion);
-        Son s = new Son();
+        Son s = new Son("applaudissements");
         s.getSon();
         Timer t = new Timer(10);
         t.start();
