@@ -6,7 +6,7 @@ import java.util.ArrayList;
 // Press Shift twice to open the Search Everywhere dialog and type `show whitespaces`,
 // then press Enter. You can now see whitespace characters in your code.
 public class Main {
-    public static void main(String[] args) throws UnsupportedAudioFileException, IOException, LineUnavailableException {
+    public static void main(String[] args) throws UnsupportedAudioFileException, IOException, LineUnavailableException{
 
         ArrayList<Utilisateur> utilisateurs = new ArrayList<Utilisateur>();
 
@@ -18,10 +18,9 @@ public class Main {
         c.ajouter_question(question2);*/
         System.out.println(c.getQuestion(0));
         Window w = new Window();
-        Son s = new Son();
-        s.getSon("applaudissements");
-
-
-
+        /*Son s = new Son("applaudissements");
+        s.getSon();*/
+        Timer t = new Timer(10);
+        t.start();
     }
 }
