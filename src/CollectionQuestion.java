@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.io.*;
 import java.util.HashMap;
+import java.util.Iterator;
 
 public class CollectionQuestion implements Serializable{
     private HashMap<Integer,Question> questions;
@@ -31,7 +32,8 @@ public class CollectionQuestion implements Serializable{
     }
 
     public Question getQuestion(int index){
-        return questions.get(index);
+        return questions.get
+                (index);
     }
 
     private void importerQuestions(){
@@ -68,4 +70,5 @@ public class CollectionQuestion implements Serializable{
             e.printStackTrace();
         }
     }
+
 }

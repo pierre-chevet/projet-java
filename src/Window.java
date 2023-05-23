@@ -26,9 +26,9 @@ public class Window extends JFrame {
         super.setJMenuBar(jMenuBar);
 
         JPanelQuestion jPanelQuestion = new JPanelQuestion();
+        jPanelQuestion.afficheQuestion(0,collectionQuestion);
         getContentPane().add(jPanelQuestion);
         JPanelAdmin jPanelAdmin = new JPanelAdmin();
-
 
         jAdminButton.addActionListener(new ActionListener() {
             @Override

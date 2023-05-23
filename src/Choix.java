@@ -23,4 +23,5 @@ public class Choix implements Serializable {
     public void setBonne_reponse(boolean bonne_reponse) {
         this.bonne_reponse = bonne_reponse;
     }
+
 }
