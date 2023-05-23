@@ -30,4 +30,14 @@ public class Utilisateur implements Serializable {
     public void setScore(int score) {
         this.score = score;
     }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+
 }

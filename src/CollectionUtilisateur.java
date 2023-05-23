@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class CollectionUtilisateur implements Serializable {
-    private HashMap<Integer, Utilisateur> utilisateurs;
+    private HashMap<String, Utilisateur> utilisateurs;
     String fichier;
     private int indice =0;
     public CollectionUtilisateur(String fichier){
@@ -15,8 +15,7 @@ public class CollectionUtilisateur implements Serializable {
 
 
     public void ajouterUtilisateur(Utilisateur utilisateur){
-        utilisateurs.put(indice,utilisateur);
-        indice+=1;
+        utilisateurs.put(utilisateur.getLogin(),utilisateur);
         exporterUtilisateurs();
 
     }
@@ -28,22 +27,28 @@ public class CollectionUtilisateur implements Serializable {
     }
 
     public void supprimerUtilisateurs(){
-        utilisateurs = new HashMap<Integer,Utilisateur>();
+        utilisateurs = new HashMap<String,Utilisateur>();
     }
 
-    public Utilisateur getUtilisateur(int index){
-        return utilisateurs.get(index);
+
+
+    public Utilisateur getUtilisateur(String login){
+        return utilisateurs.get(login);
     }
+    public HashMap<String, Utilisateur> getUtilisateurs(){
+        return utilisateurs;
+    }
+
 
 
 
     private void importerUtilisateurs(){
         File f =   new File(fichier);
-        utilisateurs = new HashMap<Integer, Utilisateur>();
+        utilisateurs = new HashMap<String, Utilisateur>();
         try {
             FileInputStream fos = new FileInputStream(f);
             ObjectInputStream ois = new ObjectInputStream(fos);
-            utilisateurs = (HashMap<Integer, Utilisateur>)ois.readObject();
+            utilisateurs = (HashMap<String, Utilisateur>)ois.readObject();
             ois.close();
             fos.close();
         } catch(FileNotFoundException e){
@@ -61,7 +66,7 @@ public class CollectionUtilisateur implements Serializable {
             ObjectOutputStream ois = new ObjectOutputStream(fos);
             ois.writeObject(utilisateurs);
 
-            indice+=utilisateurs.size();
+            //indice+=utilisateurs.size();
             ois.close();
             fos.close();
         }catch(FileNotFoundException e){
