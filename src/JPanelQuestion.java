@@ -23,7 +23,7 @@ public class JPanelQuestion extends JPanel {
         Checkbox checkbox2 = new Checkbox(c2.getTexte());
         super.add(checkbox2);*/
     }
-    public void afficheQuestion(int indice, CollectionQuestion collectionQuestion){
+    public void afficheQuestion(int indice, CollectionQuestion collectionQuestion, Thread t){
 
         try{
             Question q = collectionQuestion.getQuestion(indice);
