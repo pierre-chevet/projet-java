@@ -1,12 +1,13 @@
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class Question implements Serializable {
     private int niveau_difficulte;
     private int score;
     private String titre;
     private boolean malus;
-    private ArrayList<Choix> reponses;
+    private ArrayList<Choix> propositions;
     private boolean unique;
     //public void ajouter_question(){};
 
@@ -16,7 +17,7 @@ public class Question implements Serializable {
         this.titre = titre;
         this.malus = malus;
         this.unique = unique;
-        this.reponses = new ArrayList<Choix>();
+        this.propositions = new ArrayList<Choix>();
     }
 
     public int getNiveau_difficulte() {
@@ -51,8 +52,18 @@ public class Question implements Serializable {
         this.titre = titre;
     }
     public void ajouterChoix(Choix c){
-        this.reponses.add(c);
+        this.propositions.add(c);
     }
+
+    public ArrayList<Choix> getPropositions() {
+        return propositions;
+    }
+
+    public Iterator<Choix> iterator() {
+        return propositions.iterator();
+    }
+
+
     @Override
     public String toString() {
         return "Question{" +

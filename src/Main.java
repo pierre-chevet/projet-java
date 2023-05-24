@@ -14,6 +14,10 @@ public class Main {
 
         Question question1 =new Question(10,0,"Question1",false,true);
         Question question2 =new Question(10,0,"Question2",false,false);
+        question1.ajouterChoix(new Choix("Choix1", false));
+        question1.ajouterChoix(new Choix("Choix2", true));
+        question1.ajouterChoix(new Choix("Choix3", true));
+        question1.ajouterChoix(new Choix("Choix4", true));
 
         Utilisateur utilisateur = new Utilisateur( "Pierre", "pierre","18");
         Administrateur administrateur = new Administrateur("Samuel", "admin","admin");
