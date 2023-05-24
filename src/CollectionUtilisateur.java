@@ -10,6 +10,7 @@ public class CollectionUtilisateur implements Serializable {
     private int indice =0;
     public CollectionUtilisateur(String fichier){
         this.fichier = fichier;
+        utilisateurs = new HashMap<String, Utilisateur>();
         importerUtilisateurs();
     }
 
@@ -20,8 +21,9 @@ public class CollectionUtilisateur implements Serializable {
 
     }
 
-    public void supprimerUtilisateur(Utilisateur utilisateur){
-        utilisateurs.remove(utilisateur);
+    public void supprimerUtilisateur(String login){
+        System.out.println("Utilisateur supprimé : "+ login);
+        utilisateurs.remove(login);
         exporterUtilisateurs();
 
     }
@@ -44,7 +46,6 @@ public class CollectionUtilisateur implements Serializable {
 
     private void importerUtilisateurs(){
         File f =   new File(fichier);
-        utilisateurs = new HashMap<String, Utilisateur>();
         try {
             FileInputStream fos = new FileInputStream(f);
             ObjectInputStream ois = new ObjectInputStream(fos);
@@ -77,6 +78,11 @@ public class CollectionUtilisateur implements Serializable {
         }
     }
 
-
-
+    @Override
+    public String toString() {
+        return "CollectionUtilisateur{" +
+                "utilisateurs=" + utilisateurs +
+                ", indice=" + indice +
+                '}';
+    }
 }

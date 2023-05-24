@@ -17,7 +17,7 @@ public class Main {
         question1.ajouterChoix(new Choix("Choix1", false));
         question1.ajouterChoix(new Choix("Choix2", true));
         question1.ajouterChoix(new Choix("Choix3", true));
-        question1.ajouterChoix(new Choix("Choix4", true));
+        question2.ajouterChoix(new Choix("Choix4", true));
 
         Utilisateur utilisateur = new Utilisateur( "Pierre", "pierre","18");
         Administrateur administrateur = new Administrateur("Samuel", "admin","admin");
@@ -34,11 +34,9 @@ public class Main {
         collectionUtilisateur.ajouterUtilisateur(maitreDuJeu);
 
 
-        System.out.println(collectionQuestion.getQuestion(0));
+        System.out.println(collectionQuestion.getQuestion(1));
         Window w = new Window(collectionUtilisateur, collectionQuestion);
         Son s = new Son("applaudissements");
         s.getSon();
-        Timer t = new Timer(10);
-        t.start();
     }
 }

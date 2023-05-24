@@ -33,7 +33,7 @@ public class LoginActionListener implements ActionListener {
 
                 window.getContentPane().removeAll();
                 if(loginText.equals("admin")){
-                    window.getContentPane().add(new JPanelAdmin(collectionUtilisateur));
+                    window.getContentPane().add(new JPanelAdmin(collectionUtilisateur, collectionQuestion));
 
                 } else {
 

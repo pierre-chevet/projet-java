@@ -25,25 +25,52 @@ public class JPanelQuestion extends JPanel {
     }
     public void afficheQuestion(int indice, CollectionQuestion collectionQuestion){
 
-        Question q = collectionQuestion.getQuestion(indice);
-        System.out.println(q);
-        JPanel jpTitre =new JPanel(new FlowLayout());
-        jpTitre.add(new JLabel(q.getTitre()));
-        this.add(jpTitre);
-        ArrayList<Choix> alc = q.getPropositions();
+        try{
+            Question q = collectionQuestion.getQuestion(indice);
 
-        System.out.println(alc);
-        Iterator<Choix> iter = alc.iterator();
-        Choix ch;
-        this.setLayout(new GridLayout(2,1));
-        JPanel jPanel = new JPanel(new GridLayout(2,2));
-        while(iter.hasNext()){
-            ch = iter.next();
-            System.out.println(ch);
-            jPanel.add(new JLabel(ch.getTexte()));
+            System.out.println(q);
+            JPanel jpTitre =new JPanel(new FlowLayout());
+            jpTitre.add(new JLabel(q.getTitre()));
+            this.add(jpTitre);
+            ArrayList<Choix> alc = q.getPropositions();
+
+            System.out.println(alc);
+            Iterator<Choix> iter = alc.iterator();
+            Choix ch;
+            this.setLayout(new GridLayout(2,1));
+            JPanel jPanel = new JPanel(new GridLayout(2,2));
+            System.out.println(q.isUnique());
+            if(q.isUnique()) {
+                ButtonGroup groupe = new ButtonGroup();
+                JRadioButton jrb;
+                while (iter.hasNext()) {
+                    ch = iter.next();
+                    System.out.println(ch);
+                    jrb = new JRadioButton(ch.getTexte());
+                    groupe.add(jrb);
+                    jPanel.add(jrb);
+                }
+            }
+            else {
+                while (iter.hasNext()) {
+                    ch = iter.next();
+                    System.out.println(ch);
+                    jPanel.add(new JCheckBox(ch.getTexte()));
+                }
+            }
+
+            this.add(jPanel);
+            this.add(new JButton(("Valider")));
+
+            while(t.isAlive()){
+                //Regarder si bouton validé est pressé.
+            }
+
+        }
+        catch(Exception e){
+            System.out.println("Impossible de récupérer la question à l'indice " + indice);
         }
 
-        this.add(jPanel);
 
         /*
         c1.gridwidth = 1;

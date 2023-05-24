@@ -15,9 +15,9 @@ public class CollectionQuestion implements Serializable{
 
 
     public void ajouterQuestion(Question question){
-        questions.put(indice,question);
-        indice+=1;
-        exporterQuestions();
+        questions.put(this.indice,question);
+        this.indice+=1;
+        //exporterQuestions();
 
     }
 
@@ -32,8 +32,7 @@ public class CollectionQuestion implements Serializable{
     }
 
     public Question getQuestion(int index){
-        return questions.get
-                (index);
+        return questions.get(index);
     }
 
     private void importerQuestions(){
@@ -43,6 +42,7 @@ public class CollectionQuestion implements Serializable{
             FileInputStream fos = new FileInputStream(f);
             ObjectInputStream ois = new ObjectInputStream(fos);
             questions = (HashMap<Integer, Question>) ois.readObject();
+            //indice+=questions.size();
             ois.close();
             fos.close();
         } catch(FileNotFoundException e){

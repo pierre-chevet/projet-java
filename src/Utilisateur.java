@@ -39,5 +39,13 @@ public class Utilisateur implements Serializable {
         return password;
     }
 
-
+    @Override
+    public String toString() {
+        return "Utilisateur{" +
+                "nom='" + nom + '\'' +
+                ", score=" + score +
+                ", login='" + login + '\'' +
+                ", password='" + password + '\'' +
+                '}';
+    }
 }

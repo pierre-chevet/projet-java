@@ -63,6 +63,9 @@ public class Question implements Serializable {
         return propositions.iterator();
     }
 
+    public boolean isUnique() {
+        return unique;
+    }
 
     @Override
     public String toString() {

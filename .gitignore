@@ -28,3 +28,9 @@ bin/
 ### Mac OS ###
 .DS_Store
 /?/.java/fonts/18.0.2-ea/fcinfo-1-archer-a-34-Ubuntu-22.04-fr-FR.properties
+
+
+### Custom
+questions.txt
+users.txt
+parties.txt

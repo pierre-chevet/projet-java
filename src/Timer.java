@@ -1,7 +1,9 @@
 public class Timer extends Thread{
     private int decompte;
-    public Timer(int decompte){
+    private TimerActionListener timerActionListener;
+    public Timer(int decompte, TimerActionListener timerActionListener){
         this.decompte = decompte;
+        this.timerActionListener = timerActionListener;
     }
 
     public void setDecompte(int decompte) {
@@ -13,14 +15,17 @@ public class Timer extends Thread{
     }
 
     public void run(){
-        while(decompte>0){
-            try {
+        try {
+            while (decompte > 0) {
                 Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                this.setDecompte(decompte - 1);
+                System.out.println(decompte);
             }
-            this.setDecompte(decompte-1);
-            System.out.println(decompte);
+            timerActionListener.actionPerformed();
+        }
+        catch(InterruptedException e) {
+            e.getMessage(); //Questionnaire validé par l'utilisateur, interruption prévue, ne pas remonter l'exception.
+        }
         }
 
     }

@@ -1,19 +1,59 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.HashMap;
 
 public class JPanelAdmin extends JPanel {
-        public JPanelAdmin(CollectionUtilisateur collectionUtilisateur){
-            super.setBounds(40,50,150,150);
-            super.setBackground(Color.blue);
-            HashMap<String, Utilisateur> utilisateurHashMap = collectionUtilisateur.getUtilisateurs();
+        public JPanelAdmin(CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion){
+            setBounds(40,50,150,150);
+            setBackground(Color.blue);
+
 
             JPanel jPanel = new JPanel(new GridLayout(3,1));
-            for(String clef : utilisateurHashMap.keySet()){
-                System.out.println(clef+" "+utilisateurHashMap.get(clef));
-                jPanel.add(new JLabel(clef));
-            }
-            super.add(jPanel);
+
+            JButton jButtonUsers = new JButton("Utilisateurs");
+            JButton jButtonQuestions = new JButton("Questions");
+
+            JPanelAdminUsers jPanelAdminUsers = new JPanelAdminUsers(collectionUtilisateur);
+
+            add(jButtonUsers);
+            add(jButtonQuestions);
+
+            jPanel.add(jPanelAdminUsers);
+
+            add(jPanel);
+
+
+
+            jButtonUsers.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    jPanel.removeAll();
+                    jPanel.add(jPanelAdminUsers);
+                    jPanel.revalidate();
+                    jPanel.repaint();
+                }
+            });
+
+
+            jButtonQuestions.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    jPanel.removeAll();
+                    jPanel.revalidate();
+                    jPanel.repaint();
+                }
+            });
+
+
+
+
+
+
+
+
+
 
         }
 
