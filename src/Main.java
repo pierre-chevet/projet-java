@@ -29,6 +29,7 @@ public class Main {
         collectionUtilisateur.ajouterUtilisateur(utilisateur);
         collectionUtilisateur.ajouterUtilisateur(maitreDuJeu);
 
+
         System.out.println(collectionQuestion.getQuestion(0));
         Window w = new Window(collectionUtilisateur, collectionQuestion);
         Son s = new Son("applaudissements");

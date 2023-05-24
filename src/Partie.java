@@ -1,4 +1,6 @@
-public class Partie {
+import java.io.Serializable;
+
+public class Partie implements Serializable {
     protected int difficulte;
     protected int nb_questions;
     public Partie(int difficulte, int nb_questions){
