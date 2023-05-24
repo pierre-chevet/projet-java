@@ -11,6 +11,13 @@ public class Window extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         getContentPane().setLayout(new BorderLayout());
+
+
+        Utilisateur[] utilisateurActif =new Utilisateur[1];
+        JPanelLogin jPanelLogin = new JPanelLogin(this,utilisateurActif, collectionUtilisateur, collectionQuestion);
+
+        super.getContentPane().add(jPanelLogin);
+        /*
         JMenuBar jMenuBar = new JMenuBar();
         JMenu jMenu = new JMenu("Démarrer Partie");
         JMenuItem jMenuItem1 = new JMenuItem("Solo");
@@ -36,7 +43,7 @@ public class Window extends JFrame {
                 Window.super.getContentPane().remove(jPanelQuestion);
                 Window.super.add(jPanelAdmin);
             }
-        });
+        });*/
 
         setBounds(10,10,500,500);
     }
