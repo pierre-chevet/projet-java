@@ -27,12 +27,21 @@ public class CollectionQuestion implements Serializable{
 
     }
 
+    public void supprimerQuestion(int question){
+        questions.remove(question);
+        exporterQuestions();
+
+    }
+
     public void supprimerQuestions(){
         questions = new HashMap<Integer, Question>();
     }
 
     public Question getQuestion(int index){
         return questions.get(index);
+    }
+    public HashMap<Integer,Question> getQuestion(){
+        return questions;
     }
 
     private void importerQuestions(){

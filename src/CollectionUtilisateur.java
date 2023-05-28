@@ -17,14 +17,14 @@ public class CollectionUtilisateur implements Serializable {
 
     public void ajouterUtilisateur(Utilisateur utilisateur){
         utilisateurs.put(utilisateur.getLogin(),utilisateur);
-        exporterUtilisateurs();
+        //exporterUtilisateurs();
 
     }
 
     public void supprimerUtilisateur(String login){
         System.out.println("Utilisateur supprimé : "+ login);
         utilisateurs.remove(login);
-        exporterUtilisateurs();
+        //exporterUtilisateurs();
 
     }
 

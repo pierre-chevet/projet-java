@@ -16,6 +16,7 @@ public class JPanelAdmin extends JPanel {
             JButton jButtonQuestions = new JButton("Questions");
 
             JPanelAdminUsers jPanelAdminUsers = new JPanelAdminUsers(collectionUtilisateur);
+            JPanelAdminQuestion jPanelAdminQuestion = new JPanelAdminQuestion(collectionQuestion);
 
             add(jButtonUsers);
             add(jButtonQuestions);
@@ -41,6 +42,7 @@ public class JPanelAdmin extends JPanel {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     jPanel.removeAll();
+                    jPanel.add(jPanelAdminQuestion);
                     jPanel.revalidate();
                     jPanel.repaint();
                 }

@@ -1,5 +1,3 @@
-import jdk.jshell.execution.Util;
-
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.IOException;
@@ -14,10 +12,10 @@ public class Main {
 
         Question question1 =new Question(10,0,"Question1",false,true);
         Question question2 =new Question(10,0,"Question2",false,false);
-        question1.ajouterChoix(new Choix("Choix1", false));
-        question1.ajouterChoix(new Choix("Choix2", true));
-        question1.ajouterChoix(new Choix("Choix3", true));
-        question2.ajouterChoix(new Choix("Choix4", true));
+        question1.ajouterProposition(new Proposition("Choix1", false));
+        question1.ajouterProposition(new Proposition("Choix2", true));
+        question1.ajouterProposition(new Proposition("Choix3", false));
+        question1.ajouterProposition(new Proposition("Choix4", false));
 
         Utilisateur utilisateur = new Utilisateur( "Pierre", "pierre","18");
         Administrateur administrateur = new Administrateur("Samuel", "admin","admin");

@@ -5,24 +5,49 @@ import java.awt.event.ActionListener;
 import java.util.HashMap;
 
 public class JPanelAdminUsers extends JPanel{
+    private CollectionUtilisateur collectionUtilisateur;
+    private JButton jButtonAjout;
+
     public JPanelAdminUsers(CollectionUtilisateur collectionUtilisateur){
 
+        this.collectionUtilisateur = collectionUtilisateur;
         JPanel current = this;
-        JButton jButtonAjout = new JButton("Ajouter un utilisateur");
-        add(jButtonAjout);
+        jButtonAjout = new JButton("Ajouter un utilisateur");
 
         jButtonAjout.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 JFrame jFrame = new JFrame("Ajouter un utilisateur");
-                JTextField login = new JTextField();
-                JTextField password = new JTextField();
-                jFrame.add(login);
-                jFrame.add(password);
+                jFrame.getContentPane().setLayout(new GridLayout(4,1));
+                JTextField nom = new JTextField("Nom");
+                JTextField login = new JTextField("Login");
+                JTextField password = new JTextField("Password");
+
+                JButton saveButton = new JButton("Enregistrer");
+
+                jFrame.getContentPane().add(nom);
+                jFrame.getContentPane().add(login);
+                jFrame.getContentPane().add(password);
+                jFrame.getContentPane().add(saveButton);
+
+                saveButton.addActionListener(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        Utilisateur utilisateur = new Utilisateur(nom.getText(), login.getText(), password.getText());
+                        collectionUtilisateur.ajouterUtilisateur(utilisateur);
+                        System.out.println(collectionUtilisateur);
+                        current.revalidate();
+                        current.repaint();
+                        showUsers();
+                        jFrame.dispose();
+                    }
+                });
+
 
                 jFrame.setSize(400,500);
                 jFrame.setVisible(true);
-                jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                jFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+
 
 
             }
@@ -35,9 +60,21 @@ public class JPanelAdminUsers extends JPanel{
 
 
 
+        showUsers();
 
+
+
+
+    }
+
+
+    public void showUsers(){
+
+        JPanel current = this;
         HashMap<String, Utilisateur> utilisateurHashMap = collectionUtilisateur.getUtilisateurs();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        removeAll();
+        add(jButtonAjout);
         for(String clef : utilisateurHashMap.keySet()){
             System.out.println(clef+" "+utilisateurHashMap.get(clef));
 
@@ -63,10 +100,6 @@ public class JPanelAdminUsers extends JPanel{
 
 
         }
-
-
-
-
     }
 
 

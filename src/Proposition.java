@@ -1,9 +1,9 @@
 import java.io.Serializable;
 
-public class Choix implements Serializable {
+public class Proposition implements Serializable {
     private String texte;
     private boolean bonne_reponse;
-    Choix(String texte, boolean bonne_reponse){
+    Proposition(String texte, boolean bonne_reponse){
         this.texte=texte;
         this.bonne_reponse = bonne_reponse;
     }

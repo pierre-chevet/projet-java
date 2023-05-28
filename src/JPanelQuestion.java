@@ -9,7 +9,6 @@ public class JPanelQuestion extends JPanel {
         super.setBounds(100, 100, 300, 200);
         super.setLayout(new GridBagLayout());
 
-
         /*Question q = new Question(0,0,"Super Question",false,true);
         super.setBounds(40,50,150,150);
         super.setBackground(new java.awt.Color(200,222,254));
@@ -23,7 +22,7 @@ public class JPanelQuestion extends JPanel {
         Checkbox checkbox2 = new Checkbox(c2.getTexte());
         super.add(checkbox2);*/
     }
-    public void afficheQuestion(int indice, CollectionQuestion collectionQuestion, Thread t){
+    public void afficheQuestion(int indice, CollectionQuestion collectionQuestion, Timer timer){
 
         try{
             Question q = collectionQuestion.getQuestion(indice);
@@ -32,39 +31,57 @@ public class JPanelQuestion extends JPanel {
             JPanel jpTitre =new JPanel(new FlowLayout());
             jpTitre.add(new JLabel(q.getTitre()));
             this.add(jpTitre);
-            ArrayList<Choix> alc = q.getPropositions();
+            ArrayList<Proposition> alc = q.getPropositions();
 
             System.out.println(alc);
-            Iterator<Choix> iter = alc.iterator();
-            Choix ch;
+            Iterator<Proposition> iter = alc.iterator();
+            Proposition ch;
             this.setLayout(new GridLayout(2,1));
             JPanel jPanel = new JPanel(new GridLayout(2,2));
             System.out.println(q.isUnique());
+
+
             if(q.isUnique()) {
+                ArrayList<JRadioButton> aljrb = new ArrayList<>();
                 ButtonGroup groupe = new ButtonGroup();
                 JRadioButton jrb;
                 while (iter.hasNext()) {
                     ch = iter.next();
                     System.out.println(ch);
                     jrb = new JRadioButton(ch.getTexte());
+                    aljrb.add(jrb);
                     groupe.add(jrb);
                     jPanel.add(jrb);
                 }
+                this.add(jPanel);
+                JButton valider = new JButton("Valider");
+                this.add(valider);
+                BoutonRadioValiderActionListener instance = new BoutonRadioValiderActionListener(q.getPropositions(),aljrb, timer);
+                valider.addActionListener(instance);
             }
             else {
+                ArrayList<JCheckBox> aljcb = new ArrayList<>();
+                JCheckBox jcb;
                 while (iter.hasNext()) {
                     ch = iter.next();
                     System.out.println(ch);
-                    jPanel.add(new JCheckBox(ch.getTexte()));
+                    jcb = new JCheckBox(ch.getTexte());
+                    aljcb.add(jcb);
+                    jPanel.add(jcb);
                 }
+                this.add(jPanel);
+                JButton valider = new JButton("Valider");
+                this.add(valider);
+                CasesValiderActionListener instance = new CasesValiderActionListener(q.getPropositions(),aljcb, timer);
+                valider.addActionListener(instance);
             }
 
-            this.add(jPanel);
-            this.add(new JButton(("Valider")));
 
-            while(t.isAlive()){
-                //Regarder si bouton validé est pressé.
-            }
+
+
+
+
+
 
         }
         catch(Exception e){

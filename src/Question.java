@@ -7,7 +7,7 @@ public class Question implements Serializable {
     private int score;
     private String titre;
     private boolean malus;
-    private ArrayList<Choix> propositions;
+    private ArrayList<Proposition> propositions;
     private boolean unique;
     //public void ajouter_question(){};
 
@@ -17,7 +17,7 @@ public class Question implements Serializable {
         this.titre = titre;
         this.malus = malus;
         this.unique = unique;
-        this.propositions = new ArrayList<Choix>();
+        this.propositions = new ArrayList<Proposition>();
     }
 
     public int getNiveau_difficulte() {
@@ -51,15 +51,15 @@ public class Question implements Serializable {
     public void setTitre(String titre) {
         this.titre = titre;
     }
-    public void ajouterChoix(Choix c){
+    public void ajouterProposition(Proposition c){
         this.propositions.add(c);
     }
 
-    public ArrayList<Choix> getPropositions() {
+    public ArrayList<Proposition> getPropositions() {
         return propositions;
     }
 
-    public Iterator<Choix> iterator() {
+    public Iterator<Proposition> iterator() {
         return propositions.iterator();
     }
 

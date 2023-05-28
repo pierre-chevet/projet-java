@@ -1,9 +1,14 @@
+import javax.swing.*;
+
 public class Timer extends Thread{
     private int decompte;
     private TimerActionListener timerActionListener;
+    private JPanelAccueil jPanelAccueil;
+
     public Timer(int decompte, TimerActionListener timerActionListener){
         this.decompte = decompte;
         this.timerActionListener = timerActionListener;
+        this.jPanelAccueil = jPanelAccueil;
     }
 
     public void setDecompte(int decompte) {
