@@ -33,7 +33,7 @@ public class LoginActionListener implements ActionListener {
 
                 window.getContentPane().removeAll();
                 if(loginText.equals("admin")){
-                    window.getContentPane().add(new JPanelAdmin(collectionUtilisateur, collectionQuestion));
+                    window.getContentPane().add(new JPanelCollectionQuestion(collectionUtilisateur, collectionQuestion));
 
                 } else {
 
@@ -56,7 +56,7 @@ public class LoginActionListener implements ActionListener {
                         @Override
                         public void actionPerformed(ActionEvent e) {
                             window.getContentPane().removeAll();
-                            window.getContentPane().add(new JPanelPartieSolo(utilisateur));
+                            //window.getContentPane().add(new JPanelPartieSolo(utilisateur, collectionQuestion, new PartieSolo()));
 
                             window.getContentPane().revalidate();
                             window.getContentPane().repaint();
@@ -66,7 +66,7 @@ public class LoginActionListener implements ActionListener {
                         @Override
                         public void actionPerformed(ActionEvent e) {
                             window.getContentPane().removeAll();
-                            window.getContentPane().add(new JPanelPartieEquipe(utilisateur));
+                            //window.getContentPane().add(new JPanelPartieEquipe(utilisateur));
 
                             window.getContentPane().revalidate();
                             window.getContentPane().repaint();

@@ -2,10 +2,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.HashMap;
 
-public class JPanelAdmin extends JPanel {
-        public JPanelAdmin(CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion){
+public class JPanelCollectionQuestion extends JPanel {
+        public JPanelCollectionQuestion(CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion){
             setBounds(40,50,150,150);
             setBackground(Color.blue);
 

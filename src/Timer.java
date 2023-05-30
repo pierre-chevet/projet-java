@@ -11,6 +11,10 @@ public class Timer extends Thread{
         this.jPanelAccueil = jPanelAccueil;
     }
 
+    public TimerActionListener getTimerActionListener() {
+        return timerActionListener;
+    }
+
     public void setDecompte(int decompte) {
         this.decompte = decompte;
     }

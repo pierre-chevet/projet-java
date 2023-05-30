@@ -13,7 +13,7 @@ public class TimerActionListener {
     public void actionPerformed() {
         jPanel.removeAll();
         Timer timer = new Timer(10,this);
-        jPanel.afficheQuestion(1,collectionQuestion,timer);
+        jPanel.afficheQuestion(1,timer);
         timer.start();
         jPanel.revalidate();
         jPanel.repaint();

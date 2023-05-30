@@ -40,9 +40,24 @@ public class CollectionQuestion implements Serializable{
     public Question getQuestion(int index){
         return questions.get(index);
     }
+
+
     public HashMap<Integer,Question> getQuestion(){
         return questions;
     }
+
+    public int getQuestion(int niveau_difficulte, Theme theme,  ArrayList<Integer> ali){
+
+        int longueur = questions.size();
+        int nouvIndice;
+        do {
+            nouvIndice = (int) (Math.random() * longueur);
+        }
+        while(getQuestion(nouvIndice).getNiveau_difficulte() != niveau_difficulte && getQuestion(nouvIndice).getTheme() != theme && !ali.contains(nouvIndice)  );
+        return nouvIndice;
+    }
+
+
 
     private void importerQuestions(){
         File f =   new File(fichier);

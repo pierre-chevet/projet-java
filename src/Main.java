@@ -10,12 +10,18 @@ public class Main {
 
         ArrayList<Utilisateur> utilisateurs = new ArrayList<Utilisateur>();
 
-        Question question1 =new Question(10,0,"Question1",false,true);
-        Question question2 =new Question(10,0,"Question2",false,false);
+        Theme theme1  = new Theme("Musique");
+        Question question1 =new Question(1,10,"Question1",false,true, theme1);
+        Question question2 =new Question(1,20,"Question2",false,false, theme1);
         question1.ajouterProposition(new Proposition("Choix1", false));
         question1.ajouterProposition(new Proposition("Choix2", true));
         question1.ajouterProposition(new Proposition("Choix3", false));
         question1.ajouterProposition(new Proposition("Choix4", false));
+
+
+        question2.ajouterProposition(new Proposition("Choix2", true));
+        question2.ajouterProposition(new Proposition("Choix3", false));
+        question2.ajouterProposition(new Proposition("Choix4", false));
 
         Utilisateur utilisateur = new Utilisateur( "Pierre", "pierre","18");
         Administrateur administrateur = new Administrateur("Samuel", "admin","admin");
@@ -34,7 +40,9 @@ public class Main {
 
         System.out.println(collectionQuestion.getQuestion(1));
         Window w = new Window(collectionUtilisateur, collectionQuestion);
-        Son s = new Son("applaudissements");
-        s.getSon();
+
+        ArrayList<Integer> ali = new ArrayList<>();
+        ali.add(0);
+        System.out.println("Indice nouvelle question : " + collectionQuestion.getQuestion(1,theme1, ali));
     }
 }

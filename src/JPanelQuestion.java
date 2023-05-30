@@ -5,7 +5,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 public class JPanelQuestion extends JPanel {
-    public JPanelQuestion(){
+    private Partie partie;
+    private CollectionQuestion collectionQuestion;
+    public JPanelQuestion(Partie partie, CollectionQuestion collectionQuestion){
+        this.partie = partie;
+        this.collectionQuestion = collectionQuestion;
         super.setBounds(100, 100, 300, 200);
         super.setLayout(new GridBagLayout());
 
@@ -22,7 +26,8 @@ public class JPanelQuestion extends JPanel {
         Checkbox checkbox2 = new Checkbox(c2.getTexte());
         super.add(checkbox2);*/
     }
-    public void afficheQuestion(int indice, CollectionQuestion collectionQuestion, Timer timer){
+    public void afficheQuestion(int indice, Timer timer){
+        this.removeAll();
 
         try{
             Question q = collectionQuestion.getQuestion(indice);
@@ -56,7 +61,7 @@ public class JPanelQuestion extends JPanel {
                 this.add(jPanel);
                 JButton valider = new JButton("Valider");
                 this.add(valider);
-                BoutonRadioValiderActionListener instance = new BoutonRadioValiderActionListener(q.getPropositions(),aljrb, timer);
+                BoutonRadioValiderActionListener instance = new BoutonRadioValiderActionListener(partie, q,aljrb, timer,this, collectionQuestion);
                 valider.addActionListener(instance);
             }
             else {
@@ -72,7 +77,7 @@ public class JPanelQuestion extends JPanel {
                 this.add(jPanel);
                 JButton valider = new JButton("Valider");
                 this.add(valider);
-                CasesValiderActionListener instance = new CasesValiderActionListener(q.getPropositions(),aljcb, timer);
+                CasesValiderActionListener instance = new CasesValiderActionListener(partie,q,aljcb, timer, this, collectionQuestion);
                 valider.addActionListener(instance);
             }
 
@@ -88,6 +93,8 @@ public class JPanelQuestion extends JPanel {
             System.out.println("Impossible de récupérer la question à l'indice " + indice);
         }
 
+        this.repaint();
+        this.revalidate();
 
         /*
         c1.gridwidth = 1;
@@ -118,6 +125,10 @@ public class JPanelQuestion extends JPanel {
         super.add(proposition3);
         super.add(proposition4);*/
     }
+
+
+
+
 
     /*
     panel.setBounds(40,50,150,150);
