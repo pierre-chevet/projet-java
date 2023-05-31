@@ -1,0 +1,2 @@
+4,100,SuperQuestion,true,true,"[{texte:'A',bonne_reponse:false}, {texte:'B',bonne_reponse:true}, {texte:'C',bonne_reponse:false}]",Musique
+1,2,SuperQuestion2,true,false,"[{texte:'A',bonne_reponse:true}, {texte:'B',bonne_reponse:false}, {texte:'C',bonne_reponse:true}]",Musique

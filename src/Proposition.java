@@ -1,3 +1,5 @@
+import com.google.gson.Gson;
+
 import java.io.Serializable;
 
 public class Proposition implements Serializable {
@@ -6,6 +8,14 @@ public class Proposition implements Serializable {
     Proposition(String texte, boolean bonne_reponse){
         this.texte=texte;
         this.bonne_reponse = bonne_reponse;
+    }
+
+    @Override
+    public String toString() {
+        return "{texte:" +
+                "'" + texte + '\'' +
+                ",bonne_reponse:" + bonne_reponse +
+                "}";
     }
 
     public String getTexte() {
@@ -23,5 +33,7 @@ public class Proposition implements Serializable {
     public void setBonne_reponse(boolean bonne_reponse) {
         this.bonne_reponse = bonne_reponse;
     }
+
+
 
 }

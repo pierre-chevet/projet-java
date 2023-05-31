@@ -1,11 +1,42 @@
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
 //import java.util.Timer.cancel;
 
 public class JPanelAccueil extends JPanel {
     public JPanelAccueil(Utilisateur utilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie){
 
+
+
+        HashMap<Integer,Partie> collectionPartieHashMap = collectionPartie.getParties();
+
+            JButton jButton = new JButton("Réessayer");
+        for(Integer clef : collectionPartieHashMap.keySet()) {
+            Partie p = collectionPartieHashMap.get(clef);
+            System.out.println(clef + " " +p);
+
+            JPanel jPanel = new JPanel(new GridLayout(1, 2));
+            if(p.getClass() == PartieEquipe.class){
+                PartieEquipe partieEquipe = (PartieEquipe) p;
+                jPanel.add(new JLabel("Equipe A : " +partieEquipe.getScoreA() + ", Equipe B : " +partieEquipe.getScoreA() ));
+            } else {
+                PartieSolo partieSolo = (PartieSolo) p;
+                jPanel.add(new JLabel("Mon Score : " +partieSolo.getScore()  ));
+
+                jButton.addActionListener(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+
+                    }
+                });
+            }
+
+
+            jPanel.add(jButton);
+            add(jPanel);
+        }
 
 
 

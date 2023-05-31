@@ -1,7 +1,7 @@
 import javax.swing.*;
 
 public class ValiderActionListener {
-    public static void actionValider(Timer timer, boolean valCorrespond, Partie partie, Question question, CollectionQuestion collectionQuestion, JPanelQuestion jPanelQuestion){
+    public static void actionValider(Timer timer, boolean valCorrespond, Partie partie, Question question, CollectionQuestion collectionQuestion, JPanelQuestion jPanelQuestion, CollectionPartie collectionPartie){
         timer.interrupt();
         System.out.println("valCorrespond = " + valCorrespond);
         if(valCorrespond){
@@ -64,7 +64,7 @@ public class ValiderActionListener {
         }
         if(partie.getQuestionPartie().size() < partie.getNb_questions()){
             Timer nouvTimer = new Timer(10, timer.getTimerActionListener());
-            int nouvIndice = collectionQuestion.getQuestion(question.getNiveau_difficulte(),question.getTheme(),partie.getQuestionPartie());
+            int nouvIndice = collectionQuestion.getQuestion(question.getNiveau_difficulte(), partie.getThemes(),partie.getQuestionPartie());
             System.out.println("INDICE "+ nouvIndice);
             jPanelQuestion.afficheQuestion(nouvIndice, nouvTimer);
             partie.ajouterQuestionPartie(nouvIndice);
@@ -81,6 +81,7 @@ public class ValiderActionListener {
                 jPanelQuestion.add(new JLabel("Score de l'équipe B : " + String.valueOf(partieEquipe.getScoreB())));
             }
             System.out.println("Fin de partie");
+            collectionPartie.ajouterPartie(partie);
             jPanelQuestion.repaint();
             jPanelQuestion.revalidate();
         }

@@ -5,6 +5,7 @@ public abstract class Partie implements Serializable {
     protected int difficulte;
     protected int nb_questions;
     private ArrayList<Integer> historique;
+    private ArrayList<Theme> themes;
     public Partie(int difficulte, int nb_questions){
         this.difficulte = difficulte;
         this.nb_questions =nb_questions;
@@ -32,6 +33,14 @@ public abstract class Partie implements Serializable {
 
     public void setNb_questions(int nb_questions) {
         this.nb_questions = nb_questions;
+    }
+
+    public ArrayList<Theme> getThemes() {
+        return themes;
+    }
+
+    public void setThemes(ArrayList<Theme> themes) {
+        this.themes = themes;
     }
 
     @Override

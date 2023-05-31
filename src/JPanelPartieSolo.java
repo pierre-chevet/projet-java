@@ -1,20 +1,21 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class JPanelPartieSolo extends JPanel {
-    public JPanelPartieSolo(Utilisateur utilisateur, CollectionQuestion collectionQuestion, PartieSolo partieSolo){
+    public JPanelPartieSolo(Utilisateur utilisateur, CollectionQuestion collectionQuestion, PartieSolo partieSolo, CollectionPartie collectionPartie, ArrayList<Theme> themesChoisis){
         this.setBounds(40,50,150,150);
         this.setBackground(Color.green);
 
 
 
-        JPanelQuestion jPanelQuestion = new JPanelQuestion(partieSolo, collectionQuestion);
+        JPanelQuestion jPanelQuestion = new JPanelQuestion(partieSolo, collectionQuestion, collectionPartie);
         TimerActionListener timerActionListener =new TimerActionListener(jPanelQuestion, collectionQuestion);
 
 
         Timer t = new Timer(10, timerActionListener);
         t.start();
-        int nouvIndice = collectionQuestion.getQuestion(partieSolo.getDifficulte(),new Theme("Musique"),partieSolo.getQuestionPartie());
+        int nouvIndice = collectionQuestion.getQuestion(partieSolo.getDifficulte(),themesChoisis,partieSolo.getQuestionPartie());
         jPanelQuestion.afficheQuestion(nouvIndice,t);
         partieSolo.ajouterQuestionPartie(nouvIndice);
 

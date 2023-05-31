@@ -7,9 +7,11 @@ import java.util.Iterator;
 public class JPanelQuestion extends JPanel { //Cette classe s'occupe de l'affichage de la question
     private Partie partie;
     private CollectionQuestion collectionQuestion;
-    public JPanelQuestion(Partie partie, CollectionQuestion collectionQuestion){
+    private CollectionPartie collectionPartie;
+    public JPanelQuestion(Partie partie, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie){
         this.partie = partie;
         this.collectionQuestion = collectionQuestion;
+        this.collectionPartie = collectionPartie;
         super.setBounds(100, 100, 300, 200);
         super.setLayout(new GridBagLayout());
     }
@@ -23,6 +25,7 @@ public class JPanelQuestion extends JPanel { //Cette classe s'occupe de l'affich
             JPanel jpTitre =new JPanel(new FlowLayout());  //Ajout du titre de la fenêtre.
             jpTitre.add(new JLabel(q.getTitre()));
             this.add(jpTitre);
+            this.add(new JLabel(q.getTheme().getNom()));
             ArrayList<Proposition> alc = q.getPropositions(); //On récupère les propositions (choix) associés à la question.
 
             //System.out.println(alc);
@@ -47,7 +50,7 @@ public class JPanelQuestion extends JPanel { //Cette classe s'occupe de l'affich
                 this.add(jPanel); //Affichage du jPanel.
                 JButton valider = new JButton("Valider");
                 this.add(valider); //Ajout du bouton valider.
-                BoutonRadioValiderActionListener instance = new BoutonRadioValiderActionListener(partie, q,aljrb, timer,this, collectionQuestion);
+                BoutonRadioValiderActionListener instance = new BoutonRadioValiderActionListener(partie, q,aljrb, timer,this, collectionQuestion, collectionPartie);
                 //ActionListener sur le bouton valider : si ce bouton est pressé, le jeu passe à la question suivante.
                 valider.addActionListener(instance);
             }
@@ -64,7 +67,7 @@ public class JPanelQuestion extends JPanel { //Cette classe s'occupe de l'affich
                 this.add(jPanel);  //Le jPanel est affiché.
                 JButton valider = new JButton("Valider");
                 this.add(valider); //Création du bouton pour valider la réponse.
-                CasesValiderActionListener instance = new CasesValiderActionListener(partie,q,aljcb, timer, this, collectionQuestion);
+                CasesValiderActionListener instance = new CasesValiderActionListener(partie,q,aljcb, timer, this, collectionQuestion, collectionPartie);
                 //ActionListener sur le bouton valider : si ce bouton est pressé, le jeu passe à la question suivante.
                 valider.addActionListener(instance);
             }

@@ -1,8 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class JPanelPartieEquipe extends JPanel {
-    public JPanelPartieEquipe(Utilisateur utilisateur,CollectionQuestion collectionQuestion, PartieEquipe partieEquipe){
+    public JPanelPartieEquipe(Utilisateur utilisateur,CollectionQuestion collectionQuestion, PartieEquipe partieEquipe, CollectionPartie collectionPartie, ArrayList<Theme> themes){
         super.setBounds(40,50,150,150);
         super.setBackground(Color.black);
 
@@ -17,13 +18,15 @@ public class JPanelPartieEquipe extends JPanel {
         super.add(type2);*/
 
 
-        JPanelQuestion jPanelQuestion = new JPanelQuestion(partieEquipe, collectionQuestion);
+        JPanelQuestion jPanelQuestion = new JPanelQuestion(partieEquipe, collectionQuestion, collectionPartie);
         TimerActionListener timerActionListener =new TimerActionListener(jPanelQuestion, collectionQuestion);
 
 
         Timer t = new Timer(10, timerActionListener);
         t.start();
-        int nouvIndice = collectionQuestion.getQuestion(partieEquipe.getDifficulte(),new Theme("Musique"),partieEquipe.getQuestionPartie());
+
+
+        int nouvIndice = collectionQuestion.getQuestion(partieEquipe.getDifficulte(),themes,partieEquipe.getQuestionPartie());
         jPanelQuestion.afficheQuestion(nouvIndice,t);
         partieEquipe.ajouterQuestionPartie(nouvIndice);
 

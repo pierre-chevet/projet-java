@@ -1,6 +1,10 @@
+import com.google.gson.Gson;
+
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
+
 
 public class Question implements Serializable {
     private int niveau_difficulte;
@@ -76,6 +80,32 @@ public class Question implements Serializable {
     public void setTheme(Theme theme) {
         this.theme = theme;
     }
+
+    public String[] toCsv(){
+        return new String[]{String.valueOf(niveau_difficulte), String.valueOf(score),titre, String.valueOf(malus), String.valueOf(unique), propositions.toString(), theme.getNom() };
+    }
+
+    public static Question fromCsv(String[] data){
+        Question q = new Question(Integer.parseInt(data[0]),Integer.parseInt(data[1]),data[2],Boolean.valueOf(data[3]),Boolean.valueOf(data[4]), new Theme(data[6]) );
+
+
+        System.out.println("Content : ");
+
+        System.out.println(data[5]);
+
+        Proposition[] propositions =  new Gson().fromJson(data[5], Proposition[].class);
+        for (Proposition proposition : propositions) {
+            q.ajouterProposition(proposition);
+        }
+
+
+        // Arrays.
+ //ArrayList<Proposition> arrayList = new ArrayList<>(data[5] );
+
+    return q;
+
+    }
+
 
     @Override
     public String toString() {

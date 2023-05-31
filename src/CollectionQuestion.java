@@ -1,21 +1,64 @@
+import com.opencsv.*;
+import com.opencsv.exceptions.CsvException;
+
 import java.util.ArrayList;
 import java.io.*;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 
 public class CollectionQuestion implements Serializable{
     private HashMap<Integer,Question> questions;
     private String fichier;
-    private int indice =0;
+    private int indice;
     public CollectionQuestion(String fichier){
         this.fichier = fichier;
-        importerQuestions();
+        indice =0;
+        questions = new HashMap<Integer, Question>();
+       // importerQuestions();
+        CSVReader csvReader = null;
+        try {
+            csvReader = new CSVReaderBuilder(new FileReader(fichier))
+                    .withSkipLines(1)
+                    .build();
+            List<String[]> allData = csvReader.readAll();
+            for (String[] row : allData) {
+
+                questions.put(this.indice, Question.fromCsv(row));
+                this.indice+=1;
+
+                for (String cell : row) {
+                    System.out.print(cell + ",");
+                }
+                System.out.println();
+            }
+
+        } catch (FileNotFoundException e) {
+            System.err.println("Pas encore de fichier");
+            //e.printStackTrace();
+            //throw new RuntimeException(e);
+        } catch (IOException e) {
+            System.err.println("Erreur entrée/sortie");
+        } catch (CsvException e) {
+            System.err.println("Pas un fichier CSV");
+        }
 
     }
 
 
     public void ajouterQuestion(Question question){
         questions.put(this.indice,question);
+
+        CSVWriter writer = null;
+        try {
+            writer = new CSVWriter(new FileWriter(fichier, true));
+            String[] record = question.toCsv();
+            writer.writeNext(record, false);
+            writer.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
         this.indice+=1;
         //exporterQuestions();
 
@@ -46,14 +89,15 @@ public class CollectionQuestion implements Serializable{
         return questions;
     }
 
-    public int getQuestion(int niveau_difficulte, Theme theme,  ArrayList<Integer> ali){
+    public int getQuestion(int niveau_difficulte, ArrayList<Theme> themesChoisis,  ArrayList<Integer> ali){
 
         int longueur = questions.size();
+        System.out.println(longueur);
         int nouvIndice;
         do {
             nouvIndice = (int) (Math.random() * longueur);
         }
-        while(getQuestion(nouvIndice).getNiveau_difficulte() != niveau_difficulte || !getQuestion(nouvIndice).getTheme().equals(theme) || ali.contains(nouvIndice));
+        while(getQuestion(nouvIndice).getNiveau_difficulte() != niveau_difficulte || !themesChoisis.contains(getQuestion(nouvIndice).getTheme()) || ali.contains(nouvIndice));
         return nouvIndice;
     }
 

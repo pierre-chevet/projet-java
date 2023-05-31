@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Theme {
+public class Theme implements Serializable {
     private String nom;
     public String getNom() {
         return nom;
