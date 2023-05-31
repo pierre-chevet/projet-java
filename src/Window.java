@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Window extends JFrame {
-    public Window(CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion){
+    public Window(CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie){
         super("SuperQuizz");
         setSize(400,500);
         setVisible(true);
@@ -14,7 +14,7 @@ public class Window extends JFrame {
 
 
         Utilisateur[] utilisateurActif =new Utilisateur[1];
-        JPanelLogin jPanelLogin = new JPanelLogin(this,utilisateurActif, collectionUtilisateur, collectionQuestion);
+        JPanelLogin jPanelLogin = new JPanelLogin(this,utilisateurActif, collectionUtilisateur, collectionQuestion, collectionPartie);
 
         super.getContentPane().add(jPanelLogin);
         /*

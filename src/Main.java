@@ -11,8 +11,8 @@ public class Main {
         ArrayList<Utilisateur> utilisateurs = new ArrayList<Utilisateur>();
 
         Theme theme1  = new Theme("Musique");
-        Question question1 =new Question(1,10,"Question1",false,true, theme1);
-        Question question2 =new Question(1,20,"Question2",false,false, theme1);
+        Question question1 =new Question(1,10,"Question1",true,true, theme1);
+        Question question2 =new Question(1,20,"Question2",true,false, theme1);
         question1.ajouterProposition(new Proposition("Choix1", false));
         question1.ajouterProposition(new Proposition("Choix2", true));
         question1.ajouterProposition(new Proposition("Choix3", false));
@@ -37,9 +37,10 @@ public class Main {
         collectionUtilisateur.ajouterUtilisateur(utilisateur);
         collectionUtilisateur.ajouterUtilisateur(maitreDuJeu);
 
+        CollectionPartie collectionPartie = new CollectionPartie("parties.txt");
 
         System.out.println(collectionQuestion.getQuestion(1));
-        Window w = new Window(collectionUtilisateur, collectionQuestion);
+        Window w = new Window(collectionUtilisateur, collectionQuestion, collectionPartie);
 
         ArrayList<Integer> ali = new ArrayList<>();
         ali.add(0);

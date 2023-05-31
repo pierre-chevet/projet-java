@@ -4,12 +4,9 @@ import java.awt.event.ActionListener;
 //import java.util.Timer.cancel;
 
 public class JPanelAccueil extends JPanel {
-    public JPanelAccueil(Utilisateur utilisateur, CollectionQuestion collectionQuestion){
+    public JPanelAccueil(Utilisateur utilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie){
 
 
-
-        JTextField jTextField = new JTextField();
-        add(jTextField);
 
 
         JButton jButtonSolo =  new JButton("Créer une partie Solo");
@@ -22,8 +19,8 @@ public class JPanelAccueil extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 removeAll();
 
-                PartieSolo partieSolo = new PartieSolo(1,2);
-                add(new JPanelPartieSolo(utilisateur,collectionQuestion, partieSolo));
+                add(new JPanelPartieSoloParam(utilisateur, collectionQuestion, collectionPartie));
+
                 repaint();
                 revalidate();
             }
@@ -33,13 +30,13 @@ public class JPanelAccueil extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 removeAll();
+                add(new JPanelPartieEquipeParam(utilisateur, collectionQuestion, collectionPartie));
 
-                PartieEquipe partieEquipe = new PartieEquipe(1,2, VersionPartie.VERSION1);
-                add(new JPanelPartieEquipe(utilisateur,collectionQuestion, partieEquipe));
                 repaint();
                 revalidate();
             }
         });
+
 
 
 

@@ -44,8 +44,7 @@ public class JPanelQuestion extends JPanel {
             this.setLayout(new GridLayout(2,1));
             JPanel jPanel = new JPanel(new GridLayout(2,2));
             System.out.println(q.isUnique());
-
-
+            
             if(q.isUnique()) {
                 ArrayList<JRadioButton> aljrb = new ArrayList<>();
                 ButtonGroup groupe = new ButtonGroup();
@@ -80,14 +79,11 @@ public class JPanelQuestion extends JPanel {
                 CasesValiderActionListener instance = new CasesValiderActionListener(partie,q,aljcb, timer, this, collectionQuestion);
                 valider.addActionListener(instance);
             }
-
-
-
-
-
-
-
-
+            if (partie.getClass() == PartieEquipe.class) {
+                PartieEquipe partieEquipe = (PartieEquipe) partie;
+                JLabel nomEquipe = new JLabel("L'équipe " + String.valueOf(partieEquipe.getEquipeActuelle()) + " répond à la question.");
+                this.add(nomEquipe);
+            }
         }
         catch(Exception e){
             System.out.println("Impossible de récupérer la question à l'indice " + indice);
@@ -95,40 +91,7 @@ public class JPanelQuestion extends JPanel {
 
         this.repaint();
         this.revalidate();
-
-        /*
-        c1.gridwidth = 1;
-        c1.gridx = 0;
-        c1.gridy = 0;
-        int flag = 0;
-        while(iter.hasNext()){
-            if(flag ==1) {
-                c1.gridy = c1.gridy+1;
-                c1.gridx = c1.gridx - 4;
-                flag = 0;
-            }
-            else{
-                flag = flag + 1;
-                c1.gridx = c1.gridx + 4;
-            }
-            ch = iter.next();
-            System.out.println(ch);
-            super.add(new JLabel(ch.getTexte()),c1);
-        }*/
-
-        /*JLabel proposition1 = new JLabel(alc.get(0).getTexte());
-        JLabel proposition2 = new JLabel(alc.get(1).getTexte());
-        JLabel proposition3 = new JLabel(alc.get(2).getTexte());
-        JLabel proposition4 = new JLabel(alc.get(3).getTexte());
-        super.add(proposition1);
-        super.add(proposition2);
-        super.add(proposition3);
-        super.add(proposition4);*/
     }
-
-
-
-
 
     /*
     panel.setBounds(40,50,150,150);

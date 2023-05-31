@@ -7,13 +7,15 @@ public class LoginActionListener implements ActionListener {
     private JPasswordField passwordField;
     private CollectionUtilisateur collectionUtilisateur;
     private CollectionQuestion collectionQuestion;
+    private CollectionPartie collectionPartie;
     private JFrame window;
 
-    public LoginActionListener(JTextField login, JPasswordField passwordField, CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion, JFrame window){
+    public LoginActionListener(JTextField login, JPasswordField passwordField, CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie,JFrame window){
         this.login = login;
         this.passwordField = passwordField;
         this.collectionUtilisateur = collectionUtilisateur;
         this.collectionQuestion = collectionQuestion;
+        this.collectionPartie = collectionPartie;
         this.window = window;
 
     }
@@ -51,7 +53,7 @@ public class LoginActionListener implements ActionListener {
 
                     window.setJMenuBar(jMenuBar);
 
-                    window.getContentPane().add(new JPanelAccueil(utilisateur, collectionQuestion));
+                    window.getContentPane().add(new JPanelAccueil(utilisateur, collectionQuestion, collectionPartie));
                     jMenuItem1.addActionListener(new ActionListener() {
                         @Override
                         public void actionPerformed(ActionEvent e) {
@@ -77,7 +79,7 @@ public class LoginActionListener implements ActionListener {
                         @Override
                         public void actionPerformed(ActionEvent e) {
                             window.getContentPane().removeAll();
-                            window.getContentPane().add(new JPanelAccueil(utilisateur, collectionQuestion));
+                            window.getContentPane().add(new JPanelAccueil(utilisateur, collectionQuestion, collectionPartie));
 
                             window.getContentPane().revalidate();
                             window.getContentPane().repaint();

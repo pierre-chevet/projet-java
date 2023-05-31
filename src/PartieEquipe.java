@@ -3,6 +3,7 @@ public class PartieEquipe extends Partie{
     private int scoreB;
     private VersionPartie versionPartie;
     private char equipeActuelle = 'A';// equipe A =false equipe B = true
+
     public PartieEquipe(int difficulte, int nb_question, VersionPartie versionPartie){
         super(difficulte, nb_question);
         this.versionPartie = versionPartie;
@@ -30,5 +31,18 @@ public class PartieEquipe extends Partie{
 
     public void setEquipeActuelle(char equipeActuelle) {
         this.equipeActuelle = equipeActuelle;
+    }
+
+    public VersionPartie getVersionPartie() {
+        return versionPartie;
+    }
+
+    public void changeEquipe(){
+        if(equipeActuelle == 'A'){
+            equipeActuelle = 'B';
+        }
+        else{
+            equipeActuelle = 'A';
+        }
     }
 }

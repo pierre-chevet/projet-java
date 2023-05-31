@@ -95,4 +95,11 @@ public class CollectionQuestion implements Serializable{
         }
     }
 
+    public ArrayList<Theme> getThemes(){
+        ArrayList<Theme> themes = new ArrayList<Theme>();
+        themes.add(new Theme("Musique"));
+        themes.add(new Theme("Cinéma"));
+        return themes;
+    }
+
 }

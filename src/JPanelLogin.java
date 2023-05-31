@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class JPanelLogin extends JPanel {
-    public JPanelLogin(Window window,Utilisateur[] utilisateurActif, CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion)  {
+    public JPanelLogin(Window window,Utilisateur[] utilisateurActif, CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie)  {
 
             super.setBounds(40,50,150,150);
             super.setBackground(Color.darkGray);
@@ -26,7 +26,7 @@ public class JPanelLogin extends JPanel {
         mainLogin.add(jButton);
 
         this.add(mainLogin);
-        jButton.addActionListener(new LoginActionListener(login,passwordField, collectionUtilisateur, collectionQuestion, window) );
+        jButton.addActionListener(new LoginActionListener(login,passwordField, collectionUtilisateur, collectionQuestion, collectionPartie, window) );
 
 
     }
