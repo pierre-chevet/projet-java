@@ -22,7 +22,7 @@ public class JPanelPartieSoloParam extends JPanel {
 
                 try{
                     PartieSolo partieSolo = new PartieSolo(1,Integer.parseInt(nbQuestion.getText() ));
-                    //collectionPartie.ajouterPartie(partieSolo);
+                    collectionPartie.ajouterPartie(partieSolo);
                     add(new JPanelPartieSolo(utilisateur,collectionQuestion, partieSolo));
                 } catch(NumberFormatException er){
                     er.printStackTrace();

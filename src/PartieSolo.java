@@ -15,4 +15,8 @@ public class PartieSolo extends Partie{
     public void setScore(int score) {
         this.score = score;
     }
+
+    public String[] toCsv(){
+        return new String[] {String.valueOf(super.getDifficulte()), String.valueOf(super.getNb_questions()), String.valueOf(score)};
+    }
 }

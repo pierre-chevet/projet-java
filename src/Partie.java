@@ -40,4 +40,6 @@ public abstract class Partie implements Serializable {
                 "historique=" + historique +
                 '}';
     }
+
+    public abstract String[] toCsv();
 }

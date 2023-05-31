@@ -65,11 +65,13 @@ public class JPanelPartieEquipeParam extends JPanel{
 
                     PartieEquipe partieEquipe = new PartieEquipe(dif,nbQ, VersionPartie.VERSION1);
                         add(new JPanelPartieEquipe(utilisateur,collectionQuestion, partieEquipe));
+                        collectionPartie.ajouterPartie(partieEquipe);
                     } else {
 
                         System.out.println("Type2");
                         PartieEquipe partieEquipe = new PartieEquipe(dif,nbQ, VersionPartie.VERSION2);
                     add(new JPanelPartieEquipe(utilisateur,collectionQuestion, partieEquipe));
+                        collectionPartie.ajouterPartie(partieEquipe);
                     }
 
                 } catch(NumberFormatException er){

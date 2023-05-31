@@ -45,4 +45,9 @@ public class PartieEquipe extends Partie{
             equipeActuelle = 'A';
         }
     }
+
+    public String[] toCsv(){
+
+        return new String[] {String.valueOf(super.getDifficulte()), String.valueOf(super.getNb_questions()), String.valueOf(scoreA), String.valueOf(scoreB) };
+    }
 }

@@ -27,7 +27,7 @@ public class Main {
         Administrateur administrateur = new Administrateur("Samuel", "admin","admin");
         MaitreDuJeu maitreDuJeu = new MaitreDuJeu("Maitre", "master", "master");
 
-        CollectionQuestion collectionQuestion= new CollectionQuestion("questions.txt");
+        CollectionQuestion collectionQuestion= new CollectionQuestion("questions.csv");
         CollectionUtilisateur collectionUtilisateur = new CollectionUtilisateur("users.txt");
         //c.supprimerQuestions();
         collectionQuestion.ajouterQuestion(question1);
@@ -37,7 +37,7 @@ public class Main {
         collectionUtilisateur.ajouterUtilisateur(utilisateur);
         collectionUtilisateur.ajouterUtilisateur(maitreDuJeu);
 
-        CollectionPartie collectionPartie = new CollectionPartie("parties.txt");
+        CollectionPartie collectionPartie = new CollectionPartie("parties.csv");
 
         System.out.println(collectionQuestion.getQuestion(1));
         Window w = new Window(collectionUtilisateur, collectionQuestion, collectionPartie);

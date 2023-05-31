@@ -4,7 +4,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class JPanelQuestion extends JPanel {
+public class JPanelQuestion extends JPanel { //Cette classe s'occupe de l'affichage de la question
     private Partie partie;
     private CollectionQuestion collectionQuestion;
     public JPanelQuestion(Partie partie, CollectionQuestion collectionQuestion){
@@ -12,74 +12,63 @@ public class JPanelQuestion extends JPanel {
         this.collectionQuestion = collectionQuestion;
         super.setBounds(100, 100, 300, 200);
         super.setLayout(new GridBagLayout());
-
-        /*Question q = new Question(0,0,"Super Question",false,true);
-        super.setBounds(40,50,150,150);
-        super.setBackground(new java.awt.Color(200,222,254));
-        JLabel label = new JLabel(q.getTitre());
-        label.setFont(new Font("Sans_Serif", Font.BOLD, 30));
-        super.add(label);
-        Choix c1 = new Choix("Ceci est la bonne réponse",false);
-        Checkbox checkbox1 = new Checkbox(c1.getTexte());
-        super.add(checkbox1);
-        Choix c2 = new Choix("Le 1er choix est bien évidemment une réponse fausse",false);
-        Checkbox checkbox2 = new Checkbox(c2.getTexte());
-        super.add(checkbox2);*/
     }
     public void afficheQuestion(int indice, Timer timer){
         this.removeAll();
 
         try{
-            Question q = collectionQuestion.getQuestion(indice);
+            Question q = collectionQuestion.getQuestion(indice); //Récupération de la question associée à l'indice.
 
-            System.out.println(q);
-            JPanel jpTitre =new JPanel(new FlowLayout());
+            //System.out.println(q);
+            JPanel jpTitre =new JPanel(new FlowLayout());  //Ajout du titre de la fenêtre.
             jpTitre.add(new JLabel(q.getTitre()));
             this.add(jpTitre);
-            ArrayList<Proposition> alc = q.getPropositions();
+            ArrayList<Proposition> alc = q.getPropositions(); //On récupère les propositions (choix) associés à la question.
 
-            System.out.println(alc);
+            //System.out.println(alc);
             Iterator<Proposition> iter = alc.iterator();
             Proposition ch;
-            this.setLayout(new GridLayout(2,1));
+            this.setLayout(new GridLayout(2,1)); //Création d'une grille.
             JPanel jPanel = new JPanel(new GridLayout(2,2));
-            System.out.println(q.isUnique());
+            //System.out.println(q.isUnique());
             
-            if(q.isUnique()) {
-                ArrayList<JRadioButton> aljrb = new ArrayList<>();
+            if(q.isUnique()) { //La question n'a qu'une seule proposition valide (QCU).
+                ArrayList<JRadioButton> aljrb = new ArrayList<>(); //On utilise dans ce cas des boutons radio.
                 ButtonGroup groupe = new ButtonGroup();
                 JRadioButton jrb;
-                while (iter.hasNext()) {
+                while (iter.hasNext()) { //On parcourt l'ensemble des propositions.
                     ch = iter.next();
-                    System.out.println(ch);
-                    jrb = new JRadioButton(ch.getTexte());
-                    aljrb.add(jrb);
-                    groupe.add(jrb);
-                    jPanel.add(jrb);
+                    //System.out.println(ch);
+                    jrb = new JRadioButton(ch.getTexte()); //On crée un bouton dont le texte est celui de la proposition.
+                    aljrb.add(jrb);  //On ajoute le bouton à la liste des boutons.
+                    groupe.add(jrb); //On ajoute le bouton au groupe.
+                    jPanel.add(jrb); //On ajoute la liste des boutons groupés au jPanel.
                 }
-                this.add(jPanel);
+                this.add(jPanel); //Affichage du jPanel.
                 JButton valider = new JButton("Valider");
-                this.add(valider);
+                this.add(valider); //Ajout du bouton valider.
                 BoutonRadioValiderActionListener instance = new BoutonRadioValiderActionListener(partie, q,aljrb, timer,this, collectionQuestion);
+                //ActionListener sur le bouton valider : si ce bouton est pressé, le jeu passe à la question suivante.
                 valider.addActionListener(instance);
             }
-            else {
-                ArrayList<JCheckBox> aljcb = new ArrayList<>();
+            else { //La question possède plusieurs propositions valides : il s'agit d'un QCM.
+                ArrayList<JCheckBox> aljcb = new ArrayList<>(); //On utilise dans ce cas des cases à choix multiples.
                 JCheckBox jcb;
-                while (iter.hasNext()) {
+                while (iter.hasNext()) { //On parcourt la liste des propositions.
                     ch = iter.next();
-                    System.out.println(ch);
-                    jcb = new JCheckBox(ch.getTexte());
-                    aljcb.add(jcb);
-                    jPanel.add(jcb);
+                    //System.out.println(ch);
+                    jcb = new JCheckBox(ch.getTexte()); //On crée une case dont le texte est celui de la proposition associée.
+                    aljcb.add(jcb); //Ajout à la liste de cases.
+                    jPanel.add(jcb); //Ajout au jPanel.
                 }
-                this.add(jPanel);
+                this.add(jPanel);  //Le jPanel est affiché.
                 JButton valider = new JButton("Valider");
-                this.add(valider);
+                this.add(valider); //Création du bouton pour valider la réponse.
                 CasesValiderActionListener instance = new CasesValiderActionListener(partie,q,aljcb, timer, this, collectionQuestion);
+                //ActionListener sur le bouton valider : si ce bouton est pressé, le jeu passe à la question suivante.
                 valider.addActionListener(instance);
             }
-            if (partie.getClass() == PartieEquipe.class) {
+            if (partie.getClass() == PartieEquipe.class) { //Dans le cas d'une partie en équipe, il est utile de savoir quelle équipe doit répondre à la question.
                 PartieEquipe partieEquipe = (PartieEquipe) partie;
                 JLabel nomEquipe = new JLabel("L'équipe " + String.valueOf(partieEquipe.getEquipeActuelle()) + " répond à la question.");
                 this.add(nomEquipe);

@@ -4,7 +4,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class BoutonRadioValiderActionListener implements ActionListener {
+public class BoutonRadioValiderActionListener implements ActionListener{ //Cette classe permet de vérifier si l'utilisateur a répondu correctement à la question dans le cas d'un QCU.
     private CollectionQuestion collectionQuestion;
     private JPanelQuestion jPanelQuestion;
     private Question question;
@@ -20,98 +20,22 @@ public class BoutonRadioValiderActionListener implements ActionListener {
         this.collectionQuestion = collectionQuestion;
 
     }
-    public void actionPerformed(ActionEvent e){
-        ArrayList<Proposition> propositions = question.getPropositions();
-        boolean valCorrespond = true;
+    public void actionPerformed(ActionEvent e) { //Appui sur le bouton valider dans le cas d'un QCU.
+        ArrayList<Proposition> propositions = question.getPropositions(); //Récupération des propositions.
+        boolean valCorrespond = true; //valCorrespond indique si l'utilisateur a bien répondu.
         Iterator<Proposition> itChoix = propositions.iterator();
         Iterator<JRadioButton> itJRadioButton = boutonsRadio.iterator();
         Proposition c;
         JRadioButton jrb;
-        while(itChoix.hasNext() && itJRadioButton.hasNext()){
+        while (itChoix.hasNext() && itJRadioButton.hasNext()) { //Double parcours de liste. On regarde si les boutons validés correspondent aux bonnes réponses (une seule bonne réponse pour les boutons radio).
             c = itChoix.next();
             jrb = itJRadioButton.next();
-            valCorrespond = valCorrespond && (jrb.isSelected() == c.isBonne_reponse());
+            valCorrespond = valCorrespond && (jrb.isSelected() == c.isBonne_reponse()); //Tous les boutons doivent correspondre.
         }
-        timer.interrupt();
-        System.out.println("valCorrespond = " + valCorrespond);
-        if(valCorrespond){
-            System.out.println("Bonne réponse ! Votre nouveau score est :");
-
-            Son s = new Son("applaudissements");
-            s.start();
-
-            if(partie.getClass() == PartieSolo.class){
-                PartieSolo partieSolo = (PartieSolo)partie;
-                partieSolo.setScore(partieSolo.getScore()+ question.getScore());
-                System.out.println(partieSolo.getScore());
-            }
-            else{
-                PartieEquipe partieEquipe = (PartieEquipe) partie;
-                if(partieEquipe.getEquipeActuelle() == 'A'){
-                    partieEquipe.setScoreA((partieEquipe.getScoreA() + question.getScore()));
-                    //partieEquipe.setEquipeActuelle('B');
-                    System.out.println(partieEquipe.getScoreA());
-                }
-                else{
-                    partieEquipe.setScoreB(partieEquipe.getScoreB() + question.getScore());
-                    //partieEquipe.setEquipeActuelle('A');
-                    System.out.println(partieEquipe.getScoreB());
-                }
-            }
-        }
-        else {
-            System.out.println("RATÉ!!");
-            if (question.isMalus()) {
-                int scoreQuestion = question.getScore();
-                if (partie.getClass() == PartieSolo.class) {
-                    PartieSolo partieSolo = (PartieSolo) partie;
-                    int ancienScorePartie = partieSolo.getScore();
-                    if (ancienScorePartie - scoreQuestion >= 0) {
-                        partieSolo.setScore(ancienScorePartie - scoreQuestion);
-                        System.out.println("Nouveau score : " + partieSolo.getScore());
-                    }
-                } else {
-                    PartieEquipe partieEquipe = (PartieEquipe) partie;
-                    if (partieEquipe.getEquipeActuelle() == 'A' && partieEquipe.getScoreA() - scoreQuestion >=0) {
-                        partieEquipe.setScoreA(partieEquipe.getScoreA() - scoreQuestion);
-                        System.out.println("Nouveau score : " + partieEquipe.getScoreA());
-                    } else if(partieEquipe.getScoreB() - scoreQuestion >=0){
-                        partieEquipe.setScoreB(partieEquipe.getScoreB() - scoreQuestion);
-                        System.out.println("Nouveau score : " + partieEquipe.getScoreB());
-                    }
-                }
-            }
-            PartieEquipe partieEquipe = (PartieEquipe) partie;
-            VersionPartie versionPartie = partieEquipe.getVersionPartie();
-            if (versionPartie == VersionPartie.VERSION1){
-                partieEquipe.changeEquipe(); //Change l'équipe ('A' vers 'B' et inversement)
-                System.out.println("CHANGEMENT D'ÉQUIPE");
-             }
-            JFrame jf = new JFrame();
-            JOptionPane.showMessageDialog(jf,"Rattrapez-vous à la suivante !!", "Mauvaise Réponse :\"(",JOptionPane.PLAIN_MESSAGE);
-        }
-        if(partie.getQuestionPartie().size() < partie.getNb_questions()){
-            Timer nouvTimer = new Timer(10, timer.getTimerActionListener());
-            int nouvIndice = collectionQuestion.getQuestion(question.getNiveau_difficulte(),question.getTheme(),partie.getQuestionPartie());
-            System.out.println("INDICE "+ nouvIndice);
-            jPanelQuestion.afficheQuestion(nouvIndice, nouvTimer);
-            partie.ajouterQuestionPartie(nouvIndice);
-        } else {
-            jPanelQuestion.removeAll();
-            jPanelQuestion.add(new JLabel("Fin de partie"));
-            if(partie.getClass() == PartieSolo.class){
-                PartieSolo partieSolo = (PartieSolo) partie;
-                jPanelQuestion.add(new JLabel("Score : " + String.valueOf(partieSolo.getScore())));
-            }
-            else{
-                PartieEquipe partieEquipe = (PartieEquipe) partie;
-                jPanelQuestion.add(new JLabel("Score de l'équipe A : " + String.valueOf(partieEquipe.getScoreA())));
-                jPanelQuestion.add(new JLabel("Score de l'équipe B : " + String.valueOf(partieEquipe.getScoreB())));
-            }
-            System.out.println("Fin de partie");
-            jPanelQuestion.repaint();
-            jPanelQuestion.revalidate();
-        }
+        //On sait maintenant si la question a été bien répondue.
+        ValiderActionListener.actionValider(timer, valCorrespond, partie, question, collectionQuestion, jPanelQuestion);
+        //Dans le ValiderActionListener, on effectue toutes les opérations relatives au choix d'une nouvelle question (si la partie ne s'arrête pas).
+        //Cette classe est commune aux boutons radio et aux cases à valider : permet de factoriser le code.
     }
 }
 
