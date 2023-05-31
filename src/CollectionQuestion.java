@@ -53,7 +53,7 @@ public class CollectionQuestion implements Serializable{
         do {
             nouvIndice = (int) (Math.random() * longueur);
         }
-        while(getQuestion(nouvIndice).getNiveau_difficulte() != niveau_difficulte && getQuestion(nouvIndice).getTheme() != theme && !ali.contains(nouvIndice)  );
+        while(getQuestion(nouvIndice).getNiveau_difficulte() != niveau_difficulte || !getQuestion(nouvIndice).getTheme().equals(theme) || ali.contains(nouvIndice));
         return nouvIndice;
     }
 

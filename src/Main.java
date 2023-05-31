@@ -20,7 +20,7 @@ public class Main {
 
 
         question2.ajouterProposition(new Proposition("Choix2", true));
-        question2.ajouterProposition(new Proposition("Choix3", false));
+        question2.ajouterProposition(new Proposition("Choix3", true));
         question2.ajouterProposition(new Proposition("Choix4", false));
 
         Utilisateur utilisateur = new Utilisateur( "Pierre", "pierre","18");

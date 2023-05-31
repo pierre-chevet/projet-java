@@ -34,5 +34,10 @@ public abstract class Partie implements Serializable {
         this.nb_questions = nb_questions;
     }
 
-
+    @Override
+    public String toString() {
+        return "Partie{" +
+                "historique=" + historique +
+                '}';
+    }
 }

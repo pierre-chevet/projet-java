@@ -49,9 +49,12 @@ public class CasesValiderActionListener implements ActionListener {
                 }
             }
         }
+        else {
+            JFrame jf = new JFrame();
+            JOptionPane.showMessageDialog(jf,"Rattrapez-vous à la suivante !!", "Mauvaise Réponse :\"(",JOptionPane.PLAIN_MESSAGE);
+        }
 
-
-
+        System.out.println(partie);
         if(partie.getQuestionPartie().size() < partie.getNb_questions()){
             Timer nouvTimer = new Timer(10, timer.getTimerActionListener());
             int nouvIndice = collectionQuestion.getQuestion(question.getNiveau_difficulte(),question.getTheme(),partie.getQuestionPartie());
@@ -65,6 +68,5 @@ public class CasesValiderActionListener implements ActionListener {
             jPanelQuestion.repaint();
             jPanelQuestion.revalidate();
         }
-
     }
 }

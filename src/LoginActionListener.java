@@ -97,8 +97,8 @@ public class LoginActionListener implements ActionListener {
                 throw new NullPointerException();
             }
         } catch(NullPointerException err){
-            JFrame jf = new JFrame("Erreur");
-            JOptionPane.showMessageDialog(jf,"Mauvaise combinaison login/mdp");
+            JFrame jf = new JFrame();
+            JOptionPane.showMessageDialog(jf,"Mauvaise combinaison login/mdp", "Erreur", JOptionPane.PLAIN_MESSAGE);
         }
 
     }

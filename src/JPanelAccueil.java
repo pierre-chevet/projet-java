@@ -33,6 +33,7 @@ public class JPanelAccueil extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 removeAll();
+
                 PartieEquipe partieEquipe = new PartieEquipe(1,2, VersionPartie.VERSION1);
                 add(new JPanelPartieEquipe(utilisateur,collectionQuestion, partieEquipe));
                 repaint();
