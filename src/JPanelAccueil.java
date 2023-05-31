@@ -34,7 +34,7 @@ public class JPanelAccueil extends JPanel {
             }
 
 
-            jPanel.add(jButton);
+            //jPanel.add(jButton);
             add(jPanel);
         }
 

@@ -63,9 +63,10 @@ public class ValiderActionListener {
             JOptionPane.showMessageDialog(jf,"Rattrapez-vous à la suivante !!", "Mauvaise Réponse :\"(",JOptionPane.PLAIN_MESSAGE);
         }
         if(partie.getQuestionPartie().size() < partie.getNb_questions()){
-            Timer nouvTimer = new Timer(10, timer.getTimerActionListener());
             int nouvIndice = collectionQuestion.getQuestion(question.getNiveau_difficulte(), partie.getThemes(),partie.getQuestionPartie());
             System.out.println("INDICE "+ nouvIndice);
+            TimerActionListener newTimerActionListener = new TimerActionListener(timer.getTimerActionListener().getjPanel(), collectionQuestion);
+            Timer nouvTimer = new Timer(10, newTimerActionListener);
             jPanelQuestion.afficheQuestion(nouvIndice, nouvTimer);
             partie.ajouterQuestionPartie(nouvIndice);
         } else {

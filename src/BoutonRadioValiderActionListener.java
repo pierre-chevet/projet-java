@@ -23,6 +23,10 @@ public class BoutonRadioValiderActionListener implements ActionListener{ //Cette
 
     }
     public void actionPerformed(ActionEvent e) { //Appui sur le bouton valider dans le cas d'un QCU.
+        nouvelleQuestion();
+    }
+
+    public void nouvelleQuestion(){
         ArrayList<Proposition> propositions = question.getPropositions(); //Récupération des propositions.
         boolean valCorrespond = true; //valCorrespond indique si l'utilisateur a bien répondu.
         Iterator<Proposition> itChoix = propositions.iterator();
@@ -38,6 +42,10 @@ public class BoutonRadioValiderActionListener implements ActionListener{ //Cette
         ValiderActionListener.actionValider(timer, valCorrespond, partie, question, collectionQuestion, jPanelQuestion, collectionPartie);
         //Dans le ValiderActionListener, on effectue toutes les opérations relatives au choix d'une nouvelle question (si la partie ne s'arrête pas).
         //Cette classe est commune aux boutons radio et aux cases à valider : permet de factoriser le code.
+    }
+
+    public ArrayList<JRadioButton> getBoutonsRadio() {
+        return boutonsRadio;
     }
 }
 

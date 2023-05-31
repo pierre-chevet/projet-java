@@ -18,9 +18,7 @@ public class CollectionQuestion implements Serializable{
        // importerQuestions();
         CSVReader csvReader = null;
         try {
-            csvReader = new CSVReaderBuilder(new FileReader(fichier))
-                    .withSkipLines(1)
-                    .build();
+            csvReader = new CSVReaderBuilder(new FileReader(fichier)).build();
             List<String[]> allData = csvReader.readAll();
             for (String[] row : allData) {
 

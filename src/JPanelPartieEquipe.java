@@ -19,14 +19,14 @@ public class JPanelPartieEquipe extends JPanel {
 
 
         JPanelQuestion jPanelQuestion = new JPanelQuestion(partieEquipe, collectionQuestion, collectionPartie);
-        TimerActionListener timerActionListener =new TimerActionListener(jPanelQuestion, collectionQuestion);
-
-
-        Timer t = new Timer(10, timerActionListener);
-        t.start();
 
 
         int nouvIndice = collectionQuestion.getQuestion(partieEquipe.getDifficulte(),themes,partieEquipe.getQuestionPartie());
+
+        TimerActionListener timerActionListener =new TimerActionListener(partieEquipe, collectionQuestion.getQuestion(nouvIndice), jPanelQuestion, collectionPartie, collectionQuestion);
+
+        Timer t = new Timer(10, timerActionListener);
+        t.start();
         jPanelQuestion.afficheQuestion(nouvIndice,t);
         partieEquipe.ajouterQuestionPartie(nouvIndice);
 

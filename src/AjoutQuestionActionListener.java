@@ -143,8 +143,6 @@ public class AjoutQuestionActionListener implements ActionListener {
 
     }
 
-
-
     public void showQuestions(){
 
         JPanel current = currentPanel;

@@ -7,15 +7,15 @@ public class JPanelPartieSolo extends JPanel {
         this.setBounds(40,50,150,150);
         this.setBackground(Color.green);
 
+        int nouvIndice = collectionQuestion.getQuestion(partieSolo.getDifficulte(),themesChoisis,partieSolo.getQuestionPartie());
 
 
         JPanelQuestion jPanelQuestion = new JPanelQuestion(partieSolo, collectionQuestion, collectionPartie);
-        TimerActionListener timerActionListener =new TimerActionListener(jPanelQuestion, collectionQuestion);
+        TimerActionListener timerActionListener =new TimerActionListener(partieSolo, collectionQuestion.getQuestion(nouvIndice), jPanelQuestion, collectionPartie, collectionQuestion);
 
 
         Timer t = new Timer(10, timerActionListener);
         t.start();
-        int nouvIndice = collectionQuestion.getQuestion(partieSolo.getDifficulte(),themesChoisis,partieSolo.getQuestionPartie());
         jPanelQuestion.afficheQuestion(nouvIndice,t);
         partieSolo.ajouterQuestionPartie(nouvIndice);
 
