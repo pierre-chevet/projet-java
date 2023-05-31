@@ -10,6 +10,9 @@ public class JPanelAdminQuestion extends JPanel{
     private CollectionQuestion collectionQuestion;
     private JButton jButtonAjout;
 
+    /*
+    * Administration des questions
+    * */
     public JPanelAdminQuestion(CollectionQuestion collectionQuestion){
         this.collectionQuestion = collectionQuestion;
         jButtonAjout = new JButton("Ajouter une question");

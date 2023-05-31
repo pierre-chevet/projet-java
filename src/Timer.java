@@ -5,10 +5,14 @@ public class Timer extends Thread{
     private TimerActionListener timerActionListener;
     private JPanelAccueil jPanelAccueil;
 
+    /*
+    * Le Timer se veut être simple pour pouvoir être utilisé dans d'autres contexte si besoin
+    * Un ActionListener et un décompte lui est fourni */
     public Timer(int decompte, TimerActionListener timerActionListener){
         this.decompte = decompte;
         this.timerActionListener = timerActionListener;
         this.jPanelAccueil = jPanelAccueil;
+
     }
 
     public TimerActionListener getTimerActionListener() {

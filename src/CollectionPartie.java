@@ -10,6 +10,7 @@ public class CollectionPartie implements Serializable {
     private HashMap<Integer,Partie> parties ;
     private String fichier;
     private int num =0;
+
     public CollectionPartie(String fichier){
         this.fichier = fichier;
         parties = new HashMap<Integer,Partie>();
@@ -23,20 +24,21 @@ public class CollectionPartie implements Serializable {
 
     public void ajouterPartie(Partie partie){
 
-
         parties.put(num,partie);
         num+=1;
         exporterParties();
     }
 
 
+    /*
+    * Import des parties sérialisées depuis le fichier "partie"
+    * */
     private void importerParties(){
         File f =   new File(fichier);
         try {
             FileInputStream fos = new FileInputStream(f);
             ObjectInputStream ois = new ObjectInputStream(fos);
-            parties = (HashMap<Integer, Partie>) ois.readObject();
-            //indice+=questions.size();
+            parties = (HashMap<Integer, Partie>) ois.readObject();// On affecte à partie la HashMap qu'on avait sérialisé
             ois.close();
             fos.close();
         } catch(FileNotFoundException e){
@@ -47,7 +49,9 @@ public class CollectionPartie implements Serializable {
         }
     }
 
-
+/*
+* Export des parties contenues dans la HashMap vers le fichier "partie
+* */
     private void exporterParties(){
         File f =   new File(fichier);
         try {

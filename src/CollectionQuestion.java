@@ -11,17 +11,21 @@ public class CollectionQuestion implements Serializable{
     private HashMap<Integer,Question> questions;
     private String fichier;
     private int indice;
+    /*
+    * La collection de questions est sauvegardée dans un fichier CSV
+    * */
     public CollectionQuestion(String fichier){
+
         this.fichier = fichier;
         indice =0;
-        questions = new HashMap<Integer, Question>();
-       // importerQuestions();
+        questions = new HashMap<Integer, Question>();// on créé la HashMap
+
         CSVReader csvReader = null;
         try {
             csvReader = new CSVReaderBuilder(new FileReader(fichier)).build();
             List<String[]> allData = csvReader.readAll();
             for (String[] row : allData) {
-
+                // on ajoute les questions lues
                 questions.put(this.indice, Question.fromCsv(row));
                 this.indice+=1;
 
@@ -31,10 +35,9 @@ public class CollectionQuestion implements Serializable{
                 System.out.println();
             }
 
+            // puis on gère les exceptions
         } catch (FileNotFoundException e) {
             System.err.println("Pas encore de fichier");
-            //e.printStackTrace();
-            //throw new RuntimeException(e);
         } catch (IOException e) {
             System.err.println("Erreur entrée/sortie");
         } catch (CsvException e) {
@@ -44,6 +47,9 @@ public class CollectionQuestion implements Serializable{
     }
 
 
+    /*
+     * Ajoute une question dans la HashMap et dans le CSV
+     * */
     public void ajouterQuestion(Question question){
         questions.put(this.indice,question);
 
@@ -58,24 +64,32 @@ public class CollectionQuestion implements Serializable{
         }
 
         this.indice+=1;
-        //exporterQuestions();
 
     }
 
+    /*
+     * Supprime une question
+     * */
     public void supprimerQuestion(Question question){
         questions.remove(question);
         exporterQuestions();
 
     }
 
+    /*
+     * Supprime une question
+     * */
     public void supprimerQuestion(int question){
         questions.remove(question);
         exporterQuestions();
 
     }
-
-    public void supprimerQuestions(){
+/*
+* Supprime toutes les questions
+* */
+    public void supprimerQuestion(){
         questions = new HashMap<Integer, Question>();
+        exporterQuestions();
     }
 
     public Question getQuestion(int index){
@@ -87,6 +101,10 @@ public class CollectionQuestion implements Serializable{
         return questions;
     }
 
+/*
+    Retourne une question selon le niveau de difficulté et le thème sélectionné et selon l'historique
+
+ */
     public int getQuestion(int niveau_difficulte, ArrayList<Theme> themesChoisis,  ArrayList<Integer> ali){
 
         int longueur = questions.size();
@@ -100,8 +118,11 @@ public class CollectionQuestion implements Serializable{
     }
 
 
-
+/*
+Fonction d'import de Question lorsque cet import provenait d'une sérialisation
+ */
     private void importerQuestions(){
+
         File f =   new File(fichier);
         questions = new HashMap<Integer, Question>();
         try {
@@ -121,6 +142,8 @@ public class CollectionQuestion implements Serializable{
 
 
     private void exporterQuestions(){
+        // Cette fonction remettait à 0 le fichier mais il faut la refaire car la lecture se fait désormais dans un CSV
+        /*
         File f =   new File(fichier);
         try {
             FileOutputStream fos = new FileOutputStream(f);
@@ -134,13 +157,13 @@ public class CollectionQuestion implements Serializable{
 
         } catch(IOException e) {
             e.printStackTrace();
-        }
+        }*/
     }
 
     public ArrayList<Theme> getThemes(){
         ArrayList<Theme> themes = new ArrayList<Theme>();
         themes.add(new Theme("Musique"));
-        themes.add(new Theme("Cinéma"));
+        themes.add(new Theme("Cinema"));
         return themes;
     }
 

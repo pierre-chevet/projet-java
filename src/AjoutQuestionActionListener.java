@@ -11,16 +11,22 @@ public class AjoutQuestionActionListener implements ActionListener {
     private JPanel currentPanel;
     private JButton jButtonAjout;
 
+    /*
+    * Création d'un ActionListener lors de l'ajout d'une question dans la base*/
     public AjoutQuestionActionListener(CollectionQuestion collectionQuestion, JPanel currentPanel, JButton jButtonAjout){
         this.collectionQuestion = collectionQuestion;
         this.currentPanel = currentPanel;
         this.jButtonAjout = jButtonAjout;
     }
 
+    /*
+    * Action lors de l'ajout dans la base
+    * */
     @Override
     public void actionPerformed(ActionEvent e) {
+        // Nouvelle fenetre
         JFrame jFrame = new JFrame("Ajouter un utilisateur");
-        jFrame.getContentPane().setLayout(new GridLayout(6,2));
+        jFrame.getContentPane().setLayout(new GridLayout(7,2));
 
         ButtonGroup difficultes = new ButtonGroup();
 
@@ -49,6 +55,7 @@ public class AjoutQuestionActionListener implements ActionListener {
 
 
         JTextField titre = new JTextField();
+        JTextField themec = new JTextField();
         JTextField score = new JTextField();
         JCheckBox malus = new JCheckBox("Malus");
         JCheckBox unique = new JCheckBox("Réponse unique");
@@ -57,6 +64,8 @@ public class AjoutQuestionActionListener implements ActionListener {
 
         jFrame.getContentPane().add(new JLabel("Titre : "));
         jFrame.getContentPane().add(titre);
+        jFrame.getContentPane().add(new JLabel("Theme : "));
+        jFrame.getContentPane().add(themec);
         jFrame.getContentPane().add(new JLabel("Difficulte : "));
         jFrame.getContentPane().add(jPanelDifficulte);
         jFrame.getContentPane().add(new JLabel("Score : "));
@@ -112,7 +121,7 @@ public class AjoutQuestionActionListener implements ActionListener {
 
 
                 try{
-                    Theme theme = new Theme("Musique");
+                    Theme theme = new Theme(themec.getText());
                     Question question = new Question(Integer.parseInt(difficultes.getSelection().getActionCommand()),Integer.parseInt(score.getText()),titre.getText(),malus.isSelected(), unique.isSelected(), theme);
                     Iterator<JTextField> it = jTextFieldArrayList.iterator();
                     Iterator<JCheckBox> itcheck = jCheckBoxArrayList.iterator();

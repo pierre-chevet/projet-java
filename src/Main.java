@@ -10,7 +10,7 @@ public class Main {
 
         ArrayList<Utilisateur> utilisateurs = new ArrayList<Utilisateur>();
 
-        /*Theme theme1  = new Theme("Cinéma");
+        /*Theme theme1  = new Theme("Cinema");
         Question question1 =new Question(1,10,"Question1Ciné",true,true, theme1);
         Question question2 =new Question(1,20,"Question2Ciné",true,false, theme1);
         question1.ajouterProposition(new Proposition("Choix1", false));
@@ -23,7 +23,7 @@ public class Main {
         question2.ajouterProposition(new Proposition("Choix3", true));
         question2.ajouterProposition(new Proposition("Choix4", false));
 */
-        Utilisateur utilisateur = new Utilisateur( "Pierre", "pierre","18");
+        Utilisateur utilisateur = new Utilisateur( "User", "user","1234");
         Administrateur administrateur = new Administrateur("Samuel", "admin","admin");
         MaitreDuJeu maitreDuJeu = new MaitreDuJeu("Maitre", "master", "master");
 

@@ -14,7 +14,7 @@ public class Question implements Serializable {
     private boolean malus;
     private ArrayList<Proposition> propositions;
     private boolean unique;
-    //public void ajouter_question(){};
+
 
     Question(int niveau_difficulte, int score, String titre, boolean malus,boolean unique, Theme theme){
         this.niveau_difficulte = niveau_difficulte;
@@ -81,26 +81,26 @@ public class Question implements Serializable {
         this.theme = theme;
     }
 
+    /*
+    * toCsv renvoie les valeurs de la collection sous forme de tableau de String */
     public String[] toCsv(){
         return new String[]{String.valueOf(niveau_difficulte), String.valueOf(score),titre, String.valueOf(malus), String.valueOf(unique), propositions.toString(), theme.getNom() };
     }
 
+    /*
+    * fromCsv renvoie une question depuis un tableau de String */
     public static Question fromCsv(String[] data){
+
+        // TO DO : Toutes les exceptions n'ont pas été gérées
         Question q = new Question(Integer.parseInt(data[0]),Integer.parseInt(data[1]),data[2],Boolean.valueOf(data[3]),Boolean.valueOf(data[4]), new Theme(data[6]) );
 
 
-        System.out.println("Content : ");
-
-        System.out.println(data[5]);
-
+        // On lit la valeur du JSON des propositions
         Proposition[] propositions =  new Gson().fromJson(data[5], Proposition[].class);
         for (Proposition proposition : propositions) {
+            // on peut ajouter la proposition lue
             q.ajouterProposition(proposition);
         }
-
-
-        // Arrays.
- //ArrayList<Proposition> arrayList = new ArrayList<>(data[5] );
 
     return q;
 

@@ -1,2 +1,2 @@
-4,100,SuperQuestion,true,true,"[{texte:'A',bonne_reponse:false}, {texte:'B',bonne_reponse:true}, {texte:'C',bonne_reponse:false}]",Musique
-1,2,SuperQuestion2,true,false,"[{texte:'A',bonne_reponse:true}, {texte:'B',bonne_reponse:false}, {texte:'C',bonne_reponse:true}]",Musique
+1,10,"Quel groupe britannique est associé à l'album ""The Dark Side of the Moon"" ?",true,true,"[{texte:'Beatles',bonne_reponse:false}, {texte:'Oasis',bonne_reponse:false}, {texte:'Pink Floyd',bonne_reponse:true}, {texte:'Coldplay',bonne_reponse:false}]",Musique
+3,50,"Quel acteur était surnommé ""l'homme qui ne rit jamais"" ?",false,true,"[{texte:'Charlie Chaplin',bonne_reponse:false}, {texte:'Buster Keaton',bonne_reponse:true}, {texte:'Roger Moore',bonne_reponse:false}]",Cinema

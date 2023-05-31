@@ -8,12 +8,16 @@ public class JPanelAdminUsers extends JPanel{
     private CollectionUtilisateur collectionUtilisateur;
     private JButton jButtonAjout;
 
+    /*
+    * Ce JPanel s'occupe de gérer la collection d'utilisateurs
+    * */
     public JPanelAdminUsers(CollectionUtilisateur collectionUtilisateur){
 
         this.collectionUtilisateur = collectionUtilisateur;
         JPanel current = this;
         jButtonAjout = new JButton("Ajouter un utilisateur");
 
+        // Interface Ajout utilisateur
         jButtonAjout.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -29,6 +33,7 @@ public class JPanelAdminUsers extends JPanel{
                 jFrame.getContentPane().add(login);
                 jFrame.getContentPane().add(password);
                 jFrame.getContentPane().add(saveButton);
+
 
                 saveButton.addActionListener(new ActionListener() {
                     @Override
@@ -68,6 +73,9 @@ public class JPanelAdminUsers extends JPanel{
     }
 
 
+    /*
+    * Affiche les utilisateurs
+     */
     public void showUsers(){
 
         JPanel current = this;
@@ -84,6 +92,7 @@ public class JPanelAdminUsers extends JPanel{
             jPanel.add(jButton);
             add(jPanel);
 
+            // Supprime l'utilisateur
             jButton.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {

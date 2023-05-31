@@ -44,6 +44,9 @@ public class CollectionUtilisateur implements Serializable {
 
 
 
+    /*
+     * Import des utilisateurs sérialisés depuis le fichier "users"
+     * */
     private void importerUtilisateurs(){
         File f =   new File(fichier);
         try {
@@ -60,6 +63,9 @@ public class CollectionUtilisateur implements Serializable {
         }
     }
 
+    /*
+     * Export des utilisateurs contenus dans la HashMap vers le fichier "users"
+     * */
     private void exporterUtilisateurs(){
         File f =   new File(fichier);
         try {

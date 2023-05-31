@@ -3,6 +3,9 @@ import java.awt.*;
 import java.util.ArrayList;
 
 public class JPanelPartieEquipe extends JPanel {
+    /**
+     *  Ce JPanel créé le TimerActionListener, le jPanelQuestion et gère la demande d'indice de nouvelle question
+    */
     public JPanelPartieEquipe(Utilisateur utilisateur,CollectionQuestion collectionQuestion, PartieEquipe partieEquipe, CollectionPartie collectionPartie, ArrayList<Theme> themes){
         super.setBounds(40,50,150,150);
         super.setBackground(Color.black);
@@ -14,12 +17,10 @@ public class JPanelPartieEquipe extends JPanel {
         type2.setActionCommand("type2");
         typePartie.add(type1);
         typePartie.add(type2);
-        /*this.add(type1);
-        super.add(type2);*/
 
 
         JPanelQuestion jPanelQuestion = new JPanelQuestion(partieEquipe, collectionQuestion, collectionPartie);
-
+        this.add(jPanelQuestion);
 
         int nouvIndice = collectionQuestion.getQuestion(partieEquipe.getDifficulte(),themes,partieEquipe.getQuestionPartie());
 
@@ -29,11 +30,6 @@ public class JPanelPartieEquipe extends JPanel {
         t.start();
         jPanelQuestion.afficheQuestion(nouvIndice,t);
         partieEquipe.ajouterQuestionPartie(nouvIndice);
-
-
-        this.add(jPanelQuestion);
-
-
 
 
 

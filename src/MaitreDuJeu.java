@@ -3,7 +3,4 @@ public class MaitreDuJeu extends Utilisateur{
                 super(nom, login,  password);
 
         }
-        public void choisirThemes(){
-
-        }
 }

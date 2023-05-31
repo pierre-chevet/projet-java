@@ -10,6 +10,9 @@ public class LoginActionListener implements ActionListener {
     private CollectionPartie collectionPartie;
     private JFrame window;
 
+    /*
+    * Le LoginActionListener est appelé sur la page d'accueil.
+    * Son action permet de se connecter*/
     public LoginActionListener(JTextField login, JPasswordField passwordField, CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie,JFrame window){
         this.login = login;
         this.passwordField = passwordField;
@@ -19,6 +22,8 @@ public class LoginActionListener implements ActionListener {
         this.window = window;
 
     }
+    /*
+    * */
     @Override
     public void actionPerformed(ActionEvent e) {
         String loginText = login.getText();
@@ -35,10 +40,11 @@ public class LoginActionListener implements ActionListener {
 
                 window.getContentPane().removeAll();
                 if(loginText.equals("admin")){
+                        // interface graphique admin
                     window.getContentPane().add(new JPanelCollectionQuestion(collectionUtilisateur, collectionQuestion));
 
                 } else {
-
+                    // menu sélection partie
                     JMenuBar jMenuBar = new JMenuBar();
                     JMenu jMenu = new JMenu("Démarrer Partie");
                     JMenuItem jMenuItem1 = new JMenuItem("Solo");
@@ -53,28 +59,32 @@ public class LoginActionListener implements ActionListener {
 
                     window.setJMenuBar(jMenuBar);
 
+                    // Affichage de l'accueil par défaut
                     window.getContentPane().add(new JPanelAccueil(utilisateur, collectionQuestion, collectionPartie));
+
+                    // Partie Solo demandée
                     jMenuItem1.addActionListener(new ActionListener() {
                         @Override
                         public void actionPerformed(ActionEvent e) {
                             window.getContentPane().removeAll();
-                            //window.getContentPane().add(new JPanelPartieSolo(utilisateur, collectionQuestion, new PartieSolo()));
+                            window.getContentPane().add(new JPanelPartieSoloParam(utilisateur,collectionQuestion,collectionPartie));
 
                             window.getContentPane().revalidate();
                             window.getContentPane().repaint();
                         }
                     });
+                    // Partie Equipe demandée
                     jMenuItem2.addActionListener(new ActionListener() {
                         @Override
                         public void actionPerformed(ActionEvent e) {
                             window.getContentPane().removeAll();
-                            //window.getContentPane().add(new JPanelPartieEquipe(utilisateur));
-
+                            window.getContentPane().add(new JPanelPartieEquipeParam(utilisateur,collectionQuestion,collectionPartie));
                             window.getContentPane().revalidate();
                             window.getContentPane().repaint();
                         }
                     });
 
+                    // Accueil demandé
                     jHomeButton.addActionListener(new ActionListener() {
                         @Override
                         public void actionPerformed(ActionEvent e) {

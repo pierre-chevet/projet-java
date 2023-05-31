@@ -6,23 +6,22 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 public class JPanelPartieSoloParam extends JPanel {
+    /*
+    * Ce Panel demande les paramêtres de la partie Solo puis la lance*/
     public JPanelPartieSoloParam(Utilisateur utilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie){
 
         setLayout(new GridLayout(2,2));
+
+        // demande du nb de Questions
         JTextField nbQuestion = new JTextField();
-
         add(nbQuestion);
-        
-        JButton jButtonSolo =  new JButton("Démarrer");
-        add(jButtonSolo);
 
-       /* ArrayList<Theme> themes = new ArrayList<Theme>();
-        themes.add(new Theme("Musique"));*/
 
+        // sélection d'un thème parmi ceux possibles
+        JPanel jp = new JPanel(new FlowLayout());
         ArrayList<Theme> themes = collectionQuestion.getThemes();
         ArrayList<Theme> themesChoisis = new ArrayList<>();
         ArrayList<JCheckBox> themesProposes = new ArrayList<>();
-        //String[] strings = new String[themes.size()];
         Iterator<Theme> iter = themes.iterator();
         JCheckBox themePossible;
         int i =0;
@@ -30,16 +29,27 @@ public class JPanelPartieSoloParam extends JPanel {
             Theme theme = iter.next();
             themePossible = new JCheckBox(theme.getNom());
             themesProposes.add(themePossible);
-            add(themePossible);
+            jp.add(themePossible);
         }
+        add(jp);
+
+
+        // Bouton de démarrage
+        JButton jButtonSolo =  new JButton("Démarrer");
+        add(jButtonSolo);
+
+
+
+        // Au clic sur démarrage
         jButtonSolo.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+
                 removeAll();
 
                 try{
                     PartieSolo partieSolo = new PartieSolo(1,Integer.parseInt(nbQuestion.getText() ));
-                    partieSolo.setThemes(themes);
+
                     collectionPartie.ajouterPartie(partieSolo);
                     add(new JPanelPartieSolo(utilisateur,collectionQuestion, partieSolo, collectionPartie, themes));
                     Iterator<JCheckBox> iter2 = themesProposes.iterator();
@@ -64,6 +74,7 @@ public class JPanelPartieSoloParam extends JPanel {
                             System.out.println(themeRecherche.getNom());
                         }
                     }
+                    partieSolo.setThemes(themesChoisis);
 
                 } catch(NumberFormatException er){
                     er.printStackTrace();

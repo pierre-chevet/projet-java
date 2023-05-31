@@ -3,6 +3,9 @@ import java.awt.*;
 import java.util.ArrayList;
 
 public class JPanelPartieSolo extends JPanel {
+    /*
+    * Ce JPanel créé le TimerActionListener, le jPanelQuestion et gère la demande d'indice de nouvelle question
+    * */
     public JPanelPartieSolo(Utilisateur utilisateur, CollectionQuestion collectionQuestion, PartieSolo partieSolo, CollectionPartie collectionPartie, ArrayList<Theme> themesChoisis){
         this.setBounds(40,50,150,150);
         this.setBackground(Color.green);

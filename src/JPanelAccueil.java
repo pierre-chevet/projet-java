@@ -6,10 +6,15 @@ import java.util.HashMap;
 //import java.util.Timer.cancel;
 
 public class JPanelAccueil extends JPanel {
+    /*
+    * JPanel d'accueil pour l'utilisateur
+    * */
     public JPanelAccueil(Utilisateur utilisateur, CollectionQuestion collectionQuestion, CollectionPartie collectionPartie){
 
 
 
+        // Affichage des parties précédentes
+        // à améliorer
         HashMap<Integer,Partie> collectionPartieHashMap = collectionPartie.getParties();
 
             JButton jButton = new JButton("Réessayer");
@@ -40,6 +45,7 @@ public class JPanelAccueil extends JPanel {
 
 
 
+        // Boutons création Parties
         JButton jButtonSolo =  new JButton("Créer une partie Solo");
         JButton jButtonEquipe =  new JButton("Créer une partie Equipe");
         add(jButtonSolo);

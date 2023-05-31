@@ -4,6 +4,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class JPanelCollectionQuestion extends JPanel {
+    /*
+    * Ce JPanel gère l'interface Administrateur
+
+     */
         public JPanelCollectionQuestion(CollectionUtilisateur collectionUtilisateur, CollectionQuestion collectionQuestion){
             setBounds(40,50,150,150);
             setBackground(Color.blue);
@@ -25,7 +29,7 @@ public class JPanelCollectionQuestion extends JPanel {
             add(jPanel);
 
 
-
+            // affiche les utilisateurs
             jButtonUsers.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -37,6 +41,7 @@ public class JPanelCollectionQuestion extends JPanel {
             });
 
 
+            // affiche les questions
             jButtonQuestions.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -46,9 +51,6 @@ public class JPanelCollectionQuestion extends JPanel {
                     jPanel.repaint();
                 }
             });
-
-
-
 
 
 
